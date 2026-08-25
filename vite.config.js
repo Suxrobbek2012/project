@@ -5,6 +5,6 @@ import React from 'react'
 export default defineConfig({
   plugins: [
     tailwindcss(),
-    React(),
+    react(),
   ],
 })

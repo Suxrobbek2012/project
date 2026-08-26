@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 60" fill="none">
+  <defs>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#d4af37"/>
+      <stop offset="50%" style="stop-color:#f5d060"/>
+      <stop offset="100%" style="stop-color:#c9a96e"/>
+    </linearGradient>
+  </defs>
+  <!-- Crown icon -->
+  <path d="M25 35 L30 15 L35 25 L40 10 L45 25 L50 15 L55 35 Z" fill="url(#gold)"/>
+  <rect x="25" y="35" width="30" height="4" rx="1" fill="url(#gold)"/>
+  <!-- Hotel text -->
+  <text x="70" y="28" font-family="serif" font-size="18" font-weight="bold" fill="url(#gold)" letter-spacing="3">GRAND</text>
+  <text x="70" y="44" font-family="serif" font-size="12" fill="#8a8a8a" letter-spacing="6">HOTEL SARYO</text>
+  <!-- Decorative line -->
+  <line x1="70" y1="30" x2="170" y2="30" stroke="url(#gold)" stroke-width="0.5"/>
+</svg>

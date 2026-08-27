@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { FaCalendarAlt, FaUsers, FaSearch } from 'react-icons/fa';
+import { FaCalendarAlt, FaUsers, FaDoorOpen, FaSearch } from 'react-icons/fa';
 import { useBooking } from '../../hooks/useBooking';
 import { getToday, getTomorrow, getMinCheckoutDate } from '../../utils/dateUtils';
 import Button from '../common/Button';
@@ -12,6 +12,7 @@ const BookingSearch = () => {
   const [checkIn, setCheckIn] = useState(getToday());
   const [checkOut, setCheckOut] = useState(getTomorrow());
   const [guests, setGuestsLocal] = useState(2);
+  const [roomsCount, setRoomsCount] = useState(1);
 
   const handleSearch = (e) => {
     e.preventDefault();
@@ -25,8 +26,9 @@ const BookingSearch = () => {
       <form
         onSubmit={handleSearch}
         className="glass rounded-2xl p-6 md:p-8"
+        aria-label="Xona qidirish"
       >
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-4 md:gap-6 items-end">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 lg:gap-5 items-end">
           {/* Check-in */}
           <div>
             <label className="flex items-center gap-2 text-sm font-medium text-text-secondary mb-2">
@@ -46,6 +48,7 @@ const BookingSearch = () => {
                 }
               }}
               className="w-full bg-surface border border-border rounded-xl px-4 py-3 text-text-primary transition-all focus:border-accent focus:ring-1 focus:ring-accent/30"
+              aria-label="Kirish sanasi"
             />
           </div>
 
@@ -61,6 +64,7 @@ const BookingSearch = () => {
               min={getMinCheckoutDate(checkIn)}
               onChange={(e) => setCheckOut(e.target.value)}
               className="w-full bg-surface border border-border rounded-xl px-4 py-3 text-text-primary transition-all focus:border-accent focus:ring-1 focus:ring-accent/30"
+              aria-label="Chiqish sanasi"
             />
           </div>
 
@@ -74,9 +78,28 @@ const BookingSearch = () => {
               value={guests}
               onChange={(e) => setGuestsLocal(parseInt(e.target.value))}
               className="w-full bg-surface border border-border rounded-xl px-4 py-3 text-text-primary transition-all focus:border-accent focus:ring-1 focus:ring-accent/30 cursor-pointer"
+              aria-label="Mehmonlar soni"
             >
               {[1, 2, 3, 4, 5, 6].map(n => (
                 <option key={n} value={n}>{n} mehmon</option>
+              ))}
+            </select>
+          </div>
+
+          {/* Rooms */}
+          <div>
+            <label className="flex items-center gap-2 text-sm font-medium text-text-secondary mb-2">
+              <FaDoorOpen className="text-accent text-xs" />
+              Xonalar
+            </label>
+            <select
+              value={roomsCount}
+              onChange={(e) => setRoomsCount(parseInt(e.target.value))}
+              className="w-full bg-surface border border-border rounded-xl px-4 py-3 text-text-primary transition-all focus:border-accent focus:ring-1 focus:ring-accent/30 cursor-pointer"
+              aria-label="Xonalar soni"
+            >
+              {[1, 2, 3, 4, 5].map(n => (
+                <option key={n} value={n}>{n} xona</option>
               ))}
             </select>
           </div>

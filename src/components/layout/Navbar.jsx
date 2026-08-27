@@ -18,6 +18,9 @@ const Navbar = () => {
   const { user, isAuthenticated, logout } = useAuth();
   const location = useLocation();
 
+  // Determine if current page has a hero (for transparent bg)
+  const isHeroPage = location.pathname === '/';
+
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 50);
@@ -30,21 +33,23 @@ const Navbar = () => {
     setMobileOpen(false);
   }, [location]);
 
+  const navBg = scrolled || !isHeroPage
+    ? 'bg-primary/95 backdrop-blur-xl shadow-lg shadow-black/20 py-3'
+    : 'bg-transparent py-5';
+
   return (
     <>
       <nav
-        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-500 ${
-          scrolled
-            ? 'bg-primary/95 backdrop-blur-xl shadow-lg shadow-black/20 py-3'
-            : 'bg-transparent py-5'
-        }`}
+        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-500 ${navBg}`}
+        role="navigation"
+        aria-label="Asosiy navigatsiya"
       >
         <div className="container-custom flex items-center justify-between">
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-3 group">
+          <Link to="/" className="flex items-center gap-3 group" aria-label="Bosh sahifaga qaytish">
             <img
               src="/logo.svg"
-              alt="Grand Hotel Saryo"
+              alt="Grand Hotel South"
               className="h-10 transition-transform duration-300 group-hover:scale-105"
             />
           </Link>
@@ -69,8 +74,8 @@ const Navbar = () => {
             ))}
           </div>
 
-          {/* Auth Buttons */}
-          <div className="hidden lg:flex items-center gap-4">
+          {/* Auth & Book Now Buttons */}
+          <div className="hidden lg:flex items-center gap-3">
             {isAuthenticated ? (
               <div className="flex items-center gap-3">
                 <Link
@@ -84,32 +89,32 @@ const Navbar = () => {
                   onClick={logout}
                   className="p-2.5 rounded-xl text-text-muted hover:text-error hover:bg-error/10 transition-all duration-300 cursor-pointer"
                   title="Chiqish"
+                  aria-label="Hisobdan chiqish"
                 >
                   <FaSignOutAlt />
                 </button>
               </div>
             ) : (
-              <div className="flex items-center gap-3">
-                <Link
-                  to="/login"
-                  className="px-5 py-2.5 text-sm font-medium text-text-secondary hover:text-accent transition-colors duration-300"
-                >
-                  Kirish
-                </Link>
-                <Link
-                  to="/register"
-                  className="px-5 py-2.5 text-sm font-semibold bg-gradient-to-r from-accent-dark via-accent to-accent-light text-primary-dark rounded-xl hover:shadow-lg hover:shadow-accent/20 transition-all duration-300"
-                >
-                  Ro'yxatdan o'tish
-                </Link>
-              </div>
+              <Link
+                to="/login"
+                className="px-5 py-2.5 text-sm font-medium text-text-secondary hover:text-accent transition-colors duration-300"
+              >
+                Kirish
+              </Link>
             )}
+            <Link
+              to="/rooms"
+              className="px-6 py-2.5 text-sm font-semibold bg-gradient-to-r from-accent-dark via-accent to-accent-light text-primary-dark rounded-xl hover:shadow-lg hover:shadow-accent/20 transition-all duration-300 active:scale-95 whitespace-nowrap"
+            >
+              Bron qilish
+            </Link>
           </div>
 
           {/* Mobile Menu Button */}
           <button
             onClick={() => setMobileOpen(true)}
             className="lg:hidden p-2.5 rounded-xl text-text-primary hover:bg-surface-light transition-all cursor-pointer"
+            aria-label="Menyu ochish"
           >
             <FaBars className="text-xl" />
           </button>

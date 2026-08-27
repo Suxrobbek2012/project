@@ -5,7 +5,7 @@ export const testimonials = [
     role: 'Biznesmen',
     avatar: 'https://randomuser.me/api/portraits/men/32.jpg',
     rating: 5,
-    comment: 'Grand Hotel Saryo — men ko\'rgan eng yaxshi mehmonxonalardan biri. Xizmat darajasi ajoyib, xona juda toza va qulay. Albatta yana kelaman!',
+    comment: 'Grand Hotel South — men ko\'rgan eng yaxshi mehmonxonalardan biri. Xizmat darajasi ajoyib, xona juda toza va qulay. Albatta yana kelaman!',
     date: '2024-11-15',
   },
   {

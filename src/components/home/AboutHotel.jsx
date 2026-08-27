@@ -21,7 +21,7 @@ const AboutHotel = () => {
             <div className="relative rounded-2xl overflow-hidden">
               <img
                 src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800"
-                alt="Grand Hotel Saryo - Tashqi ko'rinish"
+                alt="Grand Hotel South - Tashqi ko'rinish"
                 className="w-full h-[500px] object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-primary/40 to-transparent" />
@@ -50,13 +50,13 @@ const AboutHotel = () => {
               Hashamatli <span className="text-gradient-gold">Mehmonxona</span> Tajribasi
             </h2>
             <p className="text-text-secondary mb-6 leading-relaxed">
-              Grand Hotel Saryo 2009 yildan buyon mehmonlariga eng yuqori darajadagi xizmat 
+              Grand Hotel South 2009 yildan buyon mehmonlariga eng yuqori darajadagi xizmat 
               ko'rsatib kelmoqda. Bizning maqsadimiz — har bir mehmon o'zini uyidek his qilishi 
               va unutilmas dam olish tajribasiga ega bo'lishi.
             </p>
             <p className="text-text-secondary mb-8 leading-relaxed">
               Zamonaviy dizayn, an'anaviy mehmondo'stlik va professional xizmat — 
-              bularning barchasi Grand Hotel Saryo'da uyg'unlashgan.
+              bularning barchasi Grand Hotel South'da uyg'unlashgan.
             </p>
 
             {/* Highlights */}

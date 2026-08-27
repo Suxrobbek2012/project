@@ -1,5 +1,6 @@
+import { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { FaTimes, FaUser, FaSignOutAlt, FaSignInAlt, FaUserPlus } from 'react-icons/fa';
+import { FaTimes, FaUser, FaSignOutAlt, FaSignInAlt, FaCalendarCheck } from 'react-icons/fa';
 import { useAuth } from '../../hooks/useAuth';
 
 const MobileMenu = ({ isOpen, onClose, navLinks }) => {
@@ -11,6 +12,16 @@ const MobileMenu = ({ isOpen, onClose, navLinks }) => {
     onClose();
   };
 
+  // Prevent body scrolling when menu is open
+  useEffect(() => {
+    if (isOpen) {
+      document.body.classList.add('no-scroll');
+    } else {
+      document.body.classList.remove('no-scroll');
+    }
+    return () => document.body.classList.remove('no-scroll');
+  }, [isOpen]);
+
   return (
     <>
       {/* Overlay */}
@@ -18,6 +29,7 @@ const MobileMenu = ({ isOpen, onClose, navLinks }) => {
         <div
           className="fixed inset-0 z-50 bg-overlay animate-fade-in lg:hidden"
           onClick={onClose}
+          aria-hidden="true"
         />
       )}
 
@@ -26,13 +38,17 @@ const MobileMenu = ({ isOpen, onClose, navLinks }) => {
         className={`fixed top-0 right-0 h-full w-80 max-w-[85vw] z-50 bg-primary border-l border-border transform transition-transform duration-300 ease-out lg:hidden ${
           isOpen ? 'translate-x-0' : 'translate-x-full'
         }`}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Navigatsiya menyusi"
       >
         {/* Header */}
         <div className="flex items-center justify-between p-5 border-b border-border">
-          <img src="/logo.svg" alt="Grand Hotel Saryo" className="h-8" />
+          <img src="/logo.svg" alt="Grand Hotel South" className="h-8" />
           <button
             onClick={onClose}
             className="p-2 rounded-lg text-text-muted hover:text-accent transition-colors cursor-pointer"
+            aria-label="Menyuni yopish"
           >
             <FaTimes className="text-xl" />
           </button>
@@ -54,9 +70,9 @@ const MobileMenu = ({ isOpen, onClose, navLinks }) => {
         )}
 
         {/* Nav Links */}
-        <div className="p-5">
-          <nav className="space-y-1">
-            {navLinks.map(link => (
+        <div className="p-5 flex-1 overflow-y-auto">
+          <nav className="space-y-1" aria-label="Mobil navigatsiya">
+            {navLinks.map((link, index) => (
               <Link
                 key={link.path}
                 to={link.path}
@@ -66,6 +82,7 @@ const MobileMenu = ({ isOpen, onClose, navLinks }) => {
                     ? 'bg-accent/10 text-accent'
                     : 'text-text-secondary hover:bg-surface-light hover:text-text-primary'
                 }`}
+                style={{ animationDelay: `${index * 50}ms` }}
               >
                 {link.label}
               </Link>
@@ -73,8 +90,8 @@ const MobileMenu = ({ isOpen, onClose, navLinks }) => {
           </nav>
         </div>
 
-        {/* Auth Actions */}
-        <div className="absolute bottom-0 left-0 right-0 p-5 border-t border-border">
+        {/* Auth + Book Now Actions */}
+        <div className="absolute bottom-0 left-0 right-0 p-5 border-t border-border bg-primary">
           {isAuthenticated ? (
             <div className="space-y-2">
               <Link
@@ -84,6 +101,14 @@ const MobileMenu = ({ isOpen, onClose, navLinks }) => {
               >
                 <FaUser className="text-accent" />
                 Profil
+              </Link>
+              <Link
+                to="/rooms"
+                onClick={onClose}
+                className="flex items-center justify-center gap-2 w-full px-4 py-3 rounded-xl text-sm font-semibold bg-gradient-to-r from-accent-dark via-accent to-accent-light text-primary-dark transition-all"
+              >
+                <FaCalendarCheck />
+                Bron qilish
               </Link>
               <button
                 onClick={handleLogout}
@@ -104,12 +129,12 @@ const MobileMenu = ({ isOpen, onClose, navLinks }) => {
                 Kirish
               </Link>
               <Link
-                to="/register"
+                to="/rooms"
                 onClick={onClose}
                 className="flex items-center justify-center gap-2 w-full px-4 py-3 rounded-xl text-sm font-semibold bg-gradient-to-r from-accent-dark via-accent to-accent-light text-primary-dark transition-all"
               >
-                <FaUserPlus />
-                Ro'yxatdan o'tish
+                <FaCalendarCheck />
+                Bron qilish
               </Link>
             </div>
           )}

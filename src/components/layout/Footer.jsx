@@ -10,10 +10,10 @@ const Footer = () => {
           {/* About */}
           <div>
             <Link to="/" className="inline-block mb-5">
-              <img src="/logo.svg" alt="Grand Hotel Saryo" className="h-10" />
+              <img src="/logo.svg" alt="Grand Hotel South" className="h-10" />
             </Link>
             <p className="text-text-secondary text-sm leading-relaxed mb-6">
-              Grand Hotel Saryo — hashamatli dam olish va biznes mehmonxonasi. 
+              Grand Hotel South — hashamatli dam olish va biznes mehmonxonasi.
               Eng yuqori darajadagi xizmat va qulayliklar bilan xizmat ko'rsatamiz.
             </p>
             <div className="flex gap-3">
@@ -91,8 +91,8 @@ const Footer = () => {
               </li>
               <li className="flex items-center gap-3">
                 <FaEnvelope className="text-accent flex-shrink-0" />
-                <a href="mailto:info@grandhotelsaryo.uz" className="text-text-secondary text-sm hover:text-accent transition-colors">
-                  info@grandhotelsaryo.uz
+                <a href="mailto:info@grandhotelsouth.uz" className="text-text-secondary text-sm hover:text-accent transition-colors">
+                  info@grandhotelsouth.uz
                 </a>
               </li>
               <li className="flex items-center gap-3">
@@ -108,7 +108,7 @@ const Footer = () => {
       <div className="border-t border-border">
         <div className="container-custom py-6 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-text-muted text-sm">
-            © {new Date().getFullYear()} Grand Hotel Saryo. Barcha huquqlar himoyalangan.
+            © {new Date().getFullYear()} Grand Hotel South. Barcha huquqlar himoyalangan.
           </p>
           <div className="flex gap-6 text-sm">
             <a href="#" className="text-text-muted hover:text-accent transition-colors">Maxfiylik siyosati</a>

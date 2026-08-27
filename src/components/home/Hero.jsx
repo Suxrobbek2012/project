@@ -1,19 +1,20 @@
 import { Link } from 'react-router-dom';
 import { FaArrowRight, FaStar, FaShieldAlt, FaCrown } from 'react-icons/fa';
 import Button from '../common/Button';
+import BookingSearch from './BookingSearch';
 
 const Hero = () => {
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <section className="relative min-h-screen flex flex-col justify-center overflow-hidden">
       {/* Background Image */}
       <div
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat scale-105"
         style={{
           backgroundImage: 'url(https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=1920)',
         }}
       />
 
-      {/* Gradient Overlay */}
+      {/* Gradient Overlays */}
       <div className="absolute inset-0 bg-gradient-to-b from-primary/70 via-primary/50 to-primary" />
       <div className="absolute inset-0 bg-gradient-to-r from-primary/60 to-transparent" />
 
@@ -22,7 +23,7 @@ const Hero = () => {
       <div className="absolute bottom-40 left-10 w-96 h-96 bg-accent/3 rounded-full blur-3xl" />
 
       {/* Content */}
-      <div className="relative container-custom text-center z-10 pt-20">
+      <div className="relative container-custom text-center z-10 pt-24 pb-32">
         {/* Badge */}
         <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full glass mb-8 animate-fade-in-down">
           <FaCrown className="text-accent text-sm" />
@@ -32,7 +33,7 @@ const Hero = () => {
         </div>
 
         {/* Main Title */}
-        <h1 className="font-serif text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold leading-tight mb-6 animate-fade-in-up">
+        <h1 className="font-serif text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold leading-tight mb-6 animate-fade-in-up text-balance">
           <span className="text-text-primary">Hashamatli</span>
           <br />
           <span className="text-gradient-gold">Dam Olish</span>
@@ -40,7 +41,7 @@ const Hero = () => {
 
         {/* Subtitle */}
         <p className="text-lg md:text-xl text-text-secondary max-w-2xl mx-auto mb-10 animate-fade-in-up stagger-2">
-          Grand Hotel Saryo — sizning qulayligingiz va qoniqishingiz uchun yaratilgan.
+          Grand Hotel South — sizning qulayligingiz va qoniqishingiz uchun yaratilgan.
           Eng yuqori darajadagi xizmat va unutilmas tajriba.
         </p>
 

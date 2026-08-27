@@ -1,16 +1,23 @@
 import { FaWifi, FaParking, FaSpa, FaSwimmingPool, FaUtensils, FaDumbbell, FaShuttleVan, FaConciergeBell } from 'react-icons/fa';
 import { services } from '../../data/services';
+import useScrollReveal from '../../hooks/useScrollReveal';
 
 const iconMap = {
   FaWifi, FaParking, FaSpa, FaSwimmingPool, FaUtensils, FaDumbbell, FaShuttleVan, FaConciergeBell,
 };
 
 const Services = () => {
+  const { ref: headerRef, isVisible: headerVisible } = useScrollReveal();
+  const { ref: gridRef, isVisible: gridVisible } = useScrollReveal({ threshold: 0.05 });
+
   return (
     <section className="section-padding bg-surface/30">
       <div className="container-custom">
         {/* Header */}
-        <div className="text-center mb-12">
+        <div
+          ref={headerRef}
+          className={`text-center mb-12 reveal ${headerVisible ? 'visible' : ''}`}
+        >
           <p className="text-accent text-sm font-medium tracking-wider uppercase mb-2">
             Bizning xizmatlar
           </p>
@@ -23,14 +30,17 @@ const Services = () => {
         </div>
 
         {/* Services Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div
+          ref={gridRef}
+          className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 reveal ${gridVisible ? 'visible' : ''}`}
+        >
           {services.map((service, index) => {
             const IconComponent = iconMap[service.icon];
             return (
               <div
                 key={service.id}
-                className="group p-6 rounded-2xl bg-surface border border-border hover:border-accent/30 transition-all duration-500 hover:-translate-y-1 hover:shadow-xl hover:shadow-accent/5 animate-fade-in-up"
-                style={{ animationDelay: `${index * 0.1}s` }}
+                className="group p-6 rounded-2xl bg-surface border border-border hover:border-accent/30 transition-all duration-500 hover:-translate-y-1 hover:shadow-xl hover:shadow-accent/5"
+                style={{ transitionDelay: `${index * 100}ms` }}
               >
                 <div className={`w-14 h-14 rounded-xl bg-gradient-to-br ${service.gradient} flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300`}>
                   {IconComponent && <IconComponent className="text-xl text-accent" />}

@@ -1,5 +1,5 @@
-@import "tailwindcss";
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
 
 /* ===== CSS Custom Properties ===== */
 @theme {
@@ -161,6 +161,11 @@ body {
   to { transform: rotate(360deg); }
 }
 
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 /* ===== Utility Classes ===== */
 .animate-fade-in {
   animation: fadeIn 0.6s ease-out forwards;
@@ -204,6 +209,55 @@ body {
   animation: spin 1s linear infinite;
 }
 
+/* ===== Scroll-triggered animation (initially hidden) ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+  isolation: isolate;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-40px);
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+  isolation: isolate;
+}
+
+.reveal-left.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(40px);
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+  isolation: isolate;
+}
+
+.reveal-right.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reveal-scale {
+  opacity: 0;
+  transform: scale(0.92);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  isolation: isolate;
+}
+
+.reveal-scale.visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
 /* ===== Glass Effect ===== */
 .glass {
   background: rgba(30, 30, 50, 0.6);
@@ -217,6 +271,13 @@ body {
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-dark {
+  background: rgba(15, 15, 26, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(201, 169, 110, 0.08);
 }
 
 /* ===== Gold Gradient Text ===== */
@@ -251,6 +312,12 @@ body {
   padding: 6rem 0;
 }
 
+@media (max-width: 768px) {
+  .section-padding {
+    padding: 4rem 0;
+  }
+}
+
 /* ===== Heading Styles ===== */
 .section-title {
   font-family: var(--font-serif);
@@ -258,6 +325,12 @@ body {
   font-weight: 700;
   line-height: 1.2;
   margin-bottom: 1rem;
+}
+
+@media (max-width: 640px) {
+  .section-title {
+    font-size: 2rem;
+  }
 }
 
 .section-subtitle {
@@ -296,6 +369,31 @@ input, textarea, select, button {
   background: none;
 }
 
+/* ===== Prevent text from overflowing badges and tags ===== */
+.badge, [class*="badge-"] {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+/* ===== Line Clamp ===== */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
 /* ===== Stagger Animation Delays ===== */
 .stagger-1 { animation-delay: 0.1s; }
 .stagger-2 { animation-delay: 0.2s; }
@@ -305,3 +403,289 @@ input, textarea, select, button {
 .stagger-6 { animation-delay: 0.6s; }
 .stagger-7 { animation-delay: 0.7s; }
 .stagger-8 { animation-delay: 0.8s; }
+
+/* ===== Body scroll lock for modals/lightbox ===== */
+body.no-scroll {
+  overflow: hidden;
+}
+
+/* ===== Focus-visible ===== */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* ===== Page Header Pattern ===== */
+.page-header {
+  position: relative;
+  padding-top: 8rem;
+  padding-bottom: 4rem;
+  overflow: hidden;
+}
+
+.page-header-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.page-header-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(26, 26, 46, 0.8), rgba(26, 26, 46, 0.7), var(--color-primary));
+}
+
+/* ===== Text Balance for headings ===== */
+.text-balance {
+  text-wrap: balance;
+}
+
+/* ===== Smooth Image Loading ===== */
+img {
+  transition: opacity 0.3s ease;
+}
+
+img[loading="lazy"] {
+  opacity: 0;
+}
+
+img[loading="lazy"].loaded,
+img:not([loading="lazy"]) {
+  opacity: 1;
+}
+
+/* ===== Decorative gold line ===== */
+.gold-line {
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-accent-dark), var(--color-accent-light));
+  border-radius: 2px;
+}
+
+/* ===== Back to top button ===== */
+.back-to-top {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 40;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-accent);
+  color: var(--color-primary-dark);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  opacity: 0;
+  transform: translateY(1rem);
+  pointer-events: none;
+}
+
+.back-to-top.visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.back-to-top:hover {
+  background: var(--color-accent-light);
+  box-shadow: 0 8px 25px rgba(201, 169, 110, 0.3);
+}
+
+/* =========================================================
+   ===== UI FIX PATCH (2026-08-26) =====
+   Quyidagi bo'lim: screenshotlarda topilgan layout
+   muammolarini tuzatish uchun qo'shilgan qoidalar.
+   Klass nomlari mos JSX elementlariga qo'llanilishi kerak.
+   ========================================================= */
+
+/* ---- Fix 1: "Bron qilish" tugmasi - matn kesilishi ---- */
+.btn-book {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.6rem 1.25rem;
+  white-space: nowrap;
+  min-width: max-content;
+  width: auto;
+  background: var(--color-accent);
+  color: var(--color-primary-dark);
+  border-radius: 0.5rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  overflow: visible;
+  position: relative;
+  z-index: 1;
+  transition: background 0.3s ease;
+}
+
+.btn-book:hover {
+  background: var(--color-accent-light);
+}
+
+/* Agar tugma ustidan/ostidan boshqa element (badge, icon) qoplab
+   turgan bo'lsa - shu element haqiqiy z-index/position bilan
+   ustma-ust tushmasligi uchun: */
+.btn-book * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---- Fix 2: Hero bo'limidagi kontent qatlamlari orasidagi masofa ---- */
+.hero-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-content > * + * {
+  margin-top: 1.25rem;
+}
+
+.hero-stats {
+  position: relative;
+  margin-top: 2.5rem;
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  z-index: 1;
+}
+
+.hero-links {
+  position: relative;
+  margin-bottom: 1.5rem;
+  z-index: 1;
+}
+
+/* ---- Fix 3: Xona kartasi - rasm konteyneri hech qachon 0 balandlikka tushmasin ---- */
+.room-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface);
+  border-radius: 0.75rem;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.room-card:hover {
+  border-color: rgba(201, 169, 110, 0.4);
+  transform: translateY(-4px);
+}
+
+.room-card-image {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  min-height: 180px;
+  background-color: var(--color-surface-light);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.room-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.room-card-badge {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 2;
+}
+
+.room-card-rating {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 2;
+}
+
+.room-card-body {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex: 1;
+}
+
+/* ---- Fix 4: Xona kartalari orasidagi grid bo'shlig'i ---- */
+.room-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+@media (max-width: 768px) {
+  .room-cards-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+}
+
+/* ---- Fix 5: Xizmat kartalari (Premium Xizmatlar) ichki padding va gap ---- */
+.service-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem;
+}
+
+.service-card {
+  padding: 1.5rem;
+  border-radius: 0.75rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+
+@media (max-width: 768px) {
+  .service-cards-grid {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+}
+
+/* ---- Fix 6: Navbar - elementlar bosilib qolmasligi uchun ---- */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: nowrap;
+}
+
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+  .navbar-actions {
+    gap: 0.5rem;
+  }
+
+  .btn-book {
+    padding: 0.5rem 0.9rem;
+    font-size: 0.85rem;
+  }
+}
+
+/* ---- Fix 7: Mobil breakpointlarda umumiy xavfsizlik ---- */
+@media (max-width: 480px) {
+  .hero-stats {
+    gap: 1rem;
+  }
+
+  .container-custom {
+    padding: 0 1rem;
+  }
+}

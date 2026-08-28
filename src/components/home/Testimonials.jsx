@@ -1,110 +1,104 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { FaStar, FaQuoteLeft, FaChevronLeft, FaChevronRight } from 'react-icons/fa';
 import { testimonials } from '../../data/testimonials';
-import { getRelativeTime } from '../../utils/dateUtils';
 
 const Testimonials = () => {
   const [current, setCurrent] = useState(0);
-  const [isAnimating, setIsAnimating] = useState(false);
+  const [animating, setAnimating] = useState(false);
+  const timerRef = useRef(null);
 
-  const goTo = (index) => {
-    if (isAnimating) return;
-    setIsAnimating(true);
+  const go = (index) => {
+    if (animating) return;
+    setAnimating(true);
     setCurrent(index);
-    setTimeout(() => setIsAnimating(false), 500);
+    setTimeout(() => setAnimating(false), 400);
   };
 
-  const goNext = () => goTo((current + 1) % testimonials.length);
-  const goPrev = () => goTo((current - 1 + testimonials.length) % testimonials.length);
+  const next = () => go((current + 1) % testimonials.length);
+  const prev = () => go((current - 1 + testimonials.length) % testimonials.length);
 
   useEffect(() => {
-    const timer = setInterval(goNext, 6000);
-    return () => clearInterval(timer);
+    timerRef.current = setInterval(next, 6000);
+    return () => clearInterval(timerRef.current);
   }, [current]);
 
-  const testimonial = testimonials[current];
+  const t = testimonials[current];
 
   return (
-    <section className="section-padding bg-surface/30">
+    <section className="section-padding bg-[#F8F7F4]">
       <div className="container-custom">
+
         {/* Header */}
         <div className="text-center mb-12">
-          <p className="text-accent text-sm font-medium tracking-wider uppercase mb-2">
-            Sharhlar
-          </p>
-          <h2 className="section-title text-text-primary">
-            Mehmonlar <span className="text-gradient-gold">Fikrlari</span>
+          <p className="section-eyebrow mb-2">Guest Reviews</p>
+          <h2 className="section-title">
+            What Our <span style={{ color: '#B89B5E', fontStyle: 'italic' }}>Guests</span> Say
           </h2>
         </div>
 
-        {/* Testimonial Card */}
-        <div className="max-w-3xl mx-auto">
-          <div className="relative glass rounded-2xl p-8 md:p-12 text-center">
-            {/* Quote Icon */}
-            <div className="absolute top-6 left-6 md:top-8 md:left-8">
-              <FaQuoteLeft className="text-3xl text-accent/20" />
-            </div>
+        {/* Card */}
+        <div className="max-w-2xl mx-auto">
+          <div className="relative bg-white rounded-3xl px-8 py-10 md:px-12 md:py-12 shadow-md border border-[#E8E5DF] text-center overflow-hidden">
 
-            {/* Content */}
-            <div className={`transition-all duration-500 ${isAnimating ? 'opacity-0 scale-95' : 'opacity-100 scale-100'}`}>
+            {/* Decorative quote */}
+            <FaQuoteLeft className="absolute top-6 left-7 text-4xl text-[#B89B5E]/10" aria-hidden="true" />
+
+            {/* Inner content */}
+            <div
+              className="transition-all duration-400"
+              style={{ opacity: animating ? 0 : 1, transform: animating ? 'translateY(8px)' : 'translateY(0)' }}
+            >
               {/* Avatar */}
-              <div className="w-20 h-20 mx-auto mb-6 rounded-full overflow-hidden border-2 border-accent/30">
-                <img
-                  src={testimonial.avatar}
-                  alt={testimonial.name}
-                  className="w-full h-full object-cover"
-                />
+              <div className="w-16 h-16 mx-auto mb-5 rounded-full overflow-hidden border-2 border-[#B89B5E]/30 shadow-sm">
+                <img src={t.avatar} alt={t.name} className="w-full h-full object-cover" />
               </div>
 
               {/* Stars */}
-              <div className="flex items-center justify-center gap-1 mb-4">
+              <div className="flex items-center justify-center gap-1 mb-4" aria-label={`${t.rating} out of 5 stars`}>
                 {Array.from({ length: 5 }, (_, i) => (
-                  <FaStar
-                    key={i}
-                    className={`text-sm ${i < testimonial.rating ? 'text-accent' : 'text-surface-lighter'}`}
-                  />
+                  <FaStar key={i} className={`text-sm ${i < t.rating ? 'text-[#B89B5E]' : 'text-[#E8E5DF]'}`} />
                 ))}
               </div>
 
               {/* Comment */}
-              <p className="text-text-secondary text-lg leading-relaxed mb-6 italic">
-                "{testimonial.comment}"
+              <p className="text-[#4B4B4B] text-base leading-relaxed mb-6 italic max-w-lg mx-auto">
+                "{t.comment}"
               </p>
 
               {/* Author */}
-              <div>
-                <p className="text-text-primary font-semibold">{testimonial.name}</p>
-                <p className="text-text-muted text-sm">{testimonial.role} • {getRelativeTime(testimonial.date)}</p>
-              </div>
+              <p className="font-semibold text-[#171717] text-sm">{t.name}</p>
+              <p className="text-[#9A9A9A] text-xs mt-0.5">{t.role} · Verified Guest</p>
             </div>
 
-            {/* Navigation */}
+            {/* Nav */}
             <div className="flex items-center justify-center gap-4 mt-8">
               <button
-                onClick={goPrev}
-                className="w-10 h-10 rounded-xl bg-surface-light border border-border hover:border-accent/30 flex items-center justify-center text-text-muted hover:text-accent transition-all cursor-pointer"
+                onClick={prev}
+                aria-label="Previous review"
+                className="w-9 h-9 rounded-xl border border-[#E8E5DF] bg-white flex items-center justify-center text-[#9A9A9A] hover:border-[#B89B5E] hover:text-[#B89B5E] transition-all cursor-pointer"
               >
-                <FaChevronLeft className="text-sm" />
+                <FaChevronLeft className="text-xs" />
               </button>
 
-              {/* Dots */}
               <div className="flex gap-2">
                 {testimonials.map((_, i) => (
                   <button
                     key={i}
-                    onClick={() => goTo(i)}
+                    onClick={() => go(i)}
+                    aria-label={`Go to review ${i + 1}`}
                     className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
-                      i === current ? 'w-8 bg-accent' : 'w-2 bg-surface-lighter hover:bg-text-muted'
+                      i === current ? 'w-7 bg-[#B89B5E]' : 'w-2 bg-[#E8E5DF] hover:bg-[#D4CFC6]'
                     }`}
                   />
                 ))}
               </div>
 
               <button
-                onClick={goNext}
-                className="w-10 h-10 rounded-xl bg-surface-light border border-border hover:border-accent/30 flex items-center justify-center text-text-muted hover:text-accent transition-all cursor-pointer"
+                onClick={next}
+                aria-label="Next review"
+                className="w-9 h-9 rounded-xl border border-[#E8E5DF] bg-white flex items-center justify-center text-[#9A9A9A] hover:border-[#B89B5E] hover:text-[#B89B5E] transition-all cursor-pointer"
               >
-                <FaChevronRight className="text-sm" />
+                <FaChevronRight className="text-xs" />
               </button>
             </div>
           </div>

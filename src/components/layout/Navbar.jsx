@@ -5,11 +5,11 @@ import { useAuth } from '../../hooks/useAuth';
 import MobileMenu from './MobileMenu';
 
 const navLinks = [
-  { path: '/', label: 'Bosh sahifa' },
-  { path: '/rooms', label: 'Xonalar' },
-  { path: '/gallery', label: 'Galereya' },
-  { path: '/about', label: 'Biz haqimizda' },
-  { path: '/contact', label: 'Aloqa' },
+  { path: '/', label: 'Home' },
+  { path: '/rooms', label: 'Rooms' },
+  { path: '/gallery', label: 'Gallery' },
+  { path: '/about', label: 'About' },
+  { path: '/contact', label: 'Contact' },
 ];
 
 const Navbar = () => {
@@ -18,105 +18,130 @@ const Navbar = () => {
   const { user, isAuthenticated, logout } = useAuth();
   const location = useLocation();
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  const isHome = location.pathname === '/';
 
   useEffect(() => {
-    setMobileOpen(false);
-  }, [location]);
+    const onScroll = () => setScrolled(window.scrollY > 60);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => { setMobileOpen(false); }, [location]);
+
+  const transparent = isHome && !scrolled;
 
   return (
     <>
       <nav
-        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-500 ${
-          scrolled
-            ? 'bg-primary/95 backdrop-blur-xl shadow-lg shadow-black/20 py-3'
-            : 'bg-transparent py-5'
-        }`}
+        className={[
+          'fixed top-0 left-0 right-0 z-40 transition-all duration-300',
+          transparent
+            ? 'bg-transparent py-5'
+            : 'bg-white/95 backdrop-blur-md border-b border-[#E8E5DF] shadow-sm py-3',
+        ].join(' ')}
+        role="navigation"
+        aria-label="Main navigation"
       >
         <div className="container-custom flex items-center justify-between">
+
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-3 group">
+          <Link to="/" className="flex items-center flex-shrink-0" aria-label="South Hotel — home">
             <img
               src="/logo.svg"
-              alt="Grand Hotel Saryo"
-              className="h-10 transition-transform duration-300 group-hover:scale-105"
+              alt="South Hotel"
+              className="h-9 w-auto"
             />
           </Link>
 
-          {/* Desktop Nav Links */}
-          <div className="hidden lg:flex items-center gap-8">
-            {navLinks.map(link => (
-              <Link
-                key={link.path}
-                to={link.path}
-                className={`relative text-sm font-medium tracking-wide transition-colors duration-300 hover:text-accent ${
-                  location.pathname === link.path
-                    ? 'text-accent'
-                    : 'text-text-secondary'
-                }`}
-              >
-                {link.label}
-                {location.pathname === link.path && (
-                  <span className="absolute -bottom-1 left-0 right-0 h-0.5 bg-accent rounded-full" />
-                )}
-              </Link>
-            ))}
+          {/* Desktop Nav */}
+          <div className="hidden lg:flex items-center gap-7">
+            {navLinks.map(link => {
+              const active = location.pathname === link.path;
+              return (
+                <Link
+                  key={link.path}
+                  to={link.path}
+                  className={[
+                    'relative text-sm font-medium tracking-wide transition-colors duration-200 pb-0.5',
+                    transparent
+                      ? active ? 'text-white' : 'text-white/80 hover:text-white'
+                      : active ? 'text-[#B89B5E]' : 'text-[#4B4B4B] hover:text-[#171717]',
+                  ].join(' ')}
+                >
+                  {link.label}
+                  {active && (
+                    <span className={`absolute -bottom-0.5 left-0 right-0 h-0.5 rounded-full ${transparent ? 'bg-white' : 'bg-[#B89B5E]'}`} />
+                  )}
+                </Link>
+              );
+            })}
           </div>
 
-          {/* Auth Buttons */}
-          <div className="hidden lg:flex items-center gap-4">
+          {/* Auth + CTA */}
+          <div className="hidden lg:flex items-center gap-3">
             {isAuthenticated ? (
-              <div className="flex items-center gap-3">
+              <>
                 <Link
                   to="/profile"
-                  className="flex items-center gap-2 px-4 py-2 rounded-xl bg-surface-light border border-border hover:border-accent/30 text-text-primary text-sm transition-all duration-300"
+                  className={[
+                    'inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium border transition-all duration-200',
+                    transparent
+                      ? 'border-white/30 text-white hover:bg-white/10'
+                      : 'border-[#E8E5DF] text-[#4B4B4B] hover:border-[#B89B5E] hover:text-[#171717] bg-white',
+                  ].join(' ')}
                 >
-                  <FaUser className="text-accent text-xs" />
+                  <FaUser className="text-xs text-[#B89B5E]" />
                   <span>{user?.name?.split(' ')[0]}</span>
                 </Link>
                 <button
                   onClick={logout}
-                  className="p-2.5 rounded-xl text-text-muted hover:text-error hover:bg-error/10 transition-all duration-300 cursor-pointer"
-                  title="Chiqish"
+                  title="Sign out"
+                  className={[
+                    'p-2 rounded-xl transition-all duration-200 cursor-pointer',
+                    transparent
+                      ? 'text-white/70 hover:text-white hover:bg-white/10'
+                      : 'text-[#9A9A9A] hover:text-[#B84A4A] hover:bg-[#B84A4A]/8',
+                  ].join(' ')}
                 >
-                  <FaSignOutAlt />
+                  <FaSignOutAlt className="text-sm" />
                 </button>
-              </div>
+              </>
             ) : (
-              <div className="flex items-center gap-3">
+              <>
                 <Link
                   to="/login"
-                  className="px-5 py-2.5 text-sm font-medium text-text-secondary hover:text-accent transition-colors duration-300"
+                  className={[
+                    'text-sm font-medium transition-colors duration-200 px-2',
+                    transparent ? 'text-white/80 hover:text-white' : 'text-[#4B4B4B] hover:text-[#171717]',
+                  ].join(' ')}
                 >
-                  Kirish
+                  Sign In
                 </Link>
                 <Link
-                  to="/register"
-                  className="px-5 py-2.5 text-sm font-semibold bg-gradient-to-r from-accent-dark via-accent to-accent-light text-primary-dark rounded-xl hover:shadow-lg hover:shadow-accent/20 transition-all duration-300"
+                  to="/rooms"
+                  className="inline-flex items-center px-5 py-2.5 text-sm font-semibold rounded-xl bg-[#B89B5E] text-white hover:bg-[#9A8048] transition-colors duration-200 shadow-sm hover:shadow-md whitespace-nowrap"
                 >
-                  Ro'yxatdan o'tish
+                  Book Now
                 </Link>
-              </div>
+              </>
             )}
           </div>
 
-          {/* Mobile Menu Button */}
+          {/* Mobile Hamburger */}
           <button
             onClick={() => setMobileOpen(true)}
-            className="lg:hidden p-2.5 rounded-xl text-text-primary hover:bg-surface-light transition-all cursor-pointer"
+            className={[
+              'lg:hidden p-2 rounded-xl transition-colors cursor-pointer',
+              transparent ? 'text-white hover:bg-white/10' : 'text-[#171717] hover:bg-[#F2F0EB]',
+            ].join(' ')}
+            aria-label="Open menu"
+            aria-expanded={mobileOpen}
           >
-            <FaBars className="text-xl" />
+            <FaBars className="text-lg" />
           </button>
         </div>
       </nav>
 
-      {/* Mobile Menu */}
       <MobileMenu
         isOpen={mobileOpen}
         onClose={() => setMobileOpen(false)}

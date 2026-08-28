@@ -1,64 +1,71 @@
-import { FaFilter, FaSortAmountDown } from 'react-icons/fa';
+import { FaSlidersH, FaSortAmountDown } from 'react-icons/fa';
 import { roomTypes, priceRanges } from '../../data/rooms';
+
+const selectClass =
+  'bg-white border border-[#E8E5DF] rounded-xl px-4 py-2.5 text-sm text-[#171717] focus:border-[#B89B5E] focus:outline-none transition-colors cursor-pointer appearance-none';
 
 const RoomFilters = ({ filters, onFilterChange, onSortChange, sort }) => {
   return (
-    <div className="glass rounded-2xl p-6 mb-8">
+    <div className="bg-white border border-[#E8E5DF] rounded-2xl px-5 py-4 mb-6 shadow-sm">
       <div className="flex flex-col lg:flex-row gap-4 items-start lg:items-center">
-        <div className="flex items-center gap-2 text-accent">
-          <FaFilter className="text-sm" />
-          <span className="text-sm font-medium">Filterlar:</span>
+
+        {/* Label */}
+        <div className="flex items-center gap-2 text-[#B89B5E] flex-shrink-0">
+          <FaSlidersH className="text-sm" />
+          <span className="text-sm font-semibold text-[#171717]">Filters</span>
         </div>
 
-        <div className="flex flex-wrap gap-4 flex-1">
-          {/* Room Type */}
+        {/* Filter selects */}
+        <div className="flex flex-wrap gap-3 flex-1">
           <select
             value={filters.type}
-            onChange={(e) => onFilterChange('type', e.target.value)}
-            className="bg-surface border border-border rounded-xl px-4 py-2.5 text-sm text-text-primary focus:border-accent transition-all cursor-pointer"
+            onChange={e => onFilterChange('type', e.target.value)}
+            className={selectClass}
+            aria-label="Room type"
           >
-            {roomTypes.map(type => (
-              <option key={type.value} value={type.value}>{type.label}</option>
+            {roomTypes.map(t => (
+              <option key={t.value} value={t.value}>{t.label}</option>
             ))}
           </select>
 
-          {/* Price Range */}
           <select
             value={filters.priceRange}
-            onChange={(e) => onFilterChange('priceRange', e.target.value)}
-            className="bg-surface border border-border rounded-xl px-4 py-2.5 text-sm text-text-primary focus:border-accent transition-all cursor-pointer"
+            onChange={e => onFilterChange('priceRange', e.target.value)}
+            className={selectClass}
+            aria-label="Price range"
           >
-            {priceRanges.map(range => (
-              <option key={range.value} value={range.value}>{range.label}</option>
+            {priceRanges.map(r => (
+              <option key={r.value} value={r.value}>{r.label}</option>
             ))}
           </select>
 
-          {/* Capacity */}
           <select
             value={filters.capacity}
-            onChange={(e) => onFilterChange('capacity', e.target.value)}
-            className="bg-surface border border-border rounded-xl px-4 py-2.5 text-sm text-text-primary focus:border-accent transition-all cursor-pointer"
+            onChange={e => onFilterChange('capacity', e.target.value)}
+            className={selectClass}
+            aria-label="Capacity"
           >
-            <option value="all">Barcha sig'im</option>
-            <option value="2">2 kishigacha</option>
-            <option value="4">4 kishigacha</option>
-            <option value="6">6 kishigacha</option>
+            <option value="all">Any capacity</option>
+            <option value="2">Up to 2 guests</option>
+            <option value="4">Up to 4 guests</option>
+            <option value="6">Up to 6 guests</option>
           </select>
         </div>
 
         {/* Sort */}
-        <div className="flex items-center gap-2">
-          <FaSortAmountDown className="text-accent text-sm" />
+        <div className="flex items-center gap-2 flex-shrink-0">
+          <FaSortAmountDown className="text-[#B89B5E] text-sm" />
           <select
             value={sort}
-            onChange={(e) => onSortChange(e.target.value)}
-            className="bg-surface border border-border rounded-xl px-4 py-2.5 text-sm text-text-primary focus:border-accent transition-all cursor-pointer"
+            onChange={e => onSortChange(e.target.value)}
+            className={selectClass}
+            aria-label="Sort by"
           >
-            <option value="recommended">Tavsiya etilgan</option>
-            <option value="price-low">Narx: past → yuqori</option>
-            <option value="price-high">Narx: yuqori → past</option>
-            <option value="rating">Reyting bo'yicha</option>
-            <option value="size">Hajm bo'yicha</option>
+            <option value="recommended">Recommended</option>
+            <option value="price-low">Price: Low → High</option>
+            <option value="price-high">Price: High → Low</option>
+            <option value="rating">Top Rated</option>
+            <option value="size">Largest First</option>
           </select>
         </div>
       </div>

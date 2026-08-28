@@ -1,117 +1,117 @@
 import { Link, useLocation } from 'react-router-dom';
-import { FaTimes, FaUser, FaSignOutAlt, FaSignInAlt, FaUserPlus } from 'react-icons/fa';
+import { FaTimes, FaUser, FaSignOutAlt, FaSignInAlt } from 'react-icons/fa';
 import { useAuth } from '../../hooks/useAuth';
 
 const MobileMenu = ({ isOpen, onClose, navLinks }) => {
   const { user, isAuthenticated, logout } = useAuth();
   const location = useLocation();
 
-  const handleLogout = () => {
-    logout();
-    onClose();
-  };
+  const handleLogout = () => { logout(); onClose(); };
 
   return (
     <>
-      {/* Overlay */}
-      {isOpen && (
-        <div
-          className="fixed inset-0 z-50 bg-overlay animate-fade-in lg:hidden"
-          onClick={onClose}
-        />
-      )}
-
-      {/* Menu Panel */}
+      {/* Backdrop */}
       <div
-        className={`fixed top-0 right-0 h-full w-80 max-w-[85vw] z-50 bg-primary border-l border-border transform transition-transform duration-300 ease-out lg:hidden ${
+        className={`fixed inset-0 z-50 bg-[#171717]/50 backdrop-blur-sm transition-opacity duration-300 lg:hidden ${
+          isOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+        }`}
+        onClick={onClose}
+        aria-hidden="true"
+      />
+
+      {/* Panel */}
+      <div
+        className={`fixed top-0 right-0 h-full w-[300px] max-w-[88vw] z-50 bg-white border-l border-[#E8E5DF] shadow-xl transform transition-transform duration-300 ease-out lg:hidden ${
           isOpen ? 'translate-x-0' : 'translate-x-full'
         }`}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Navigation menu"
       >
         {/* Header */}
-        <div className="flex items-center justify-between p-5 border-b border-border">
-          <img src="/logo.svg" alt="Grand Hotel Saryo" className="h-8" />
+        <div className="flex items-center justify-between px-5 py-4 border-b border-[#E8E5DF]">
+          <img src="/logo.svg" alt="South Hotel" className="h-8 w-auto" />
           <button
             onClick={onClose}
-            className="p-2 rounded-lg text-text-muted hover:text-accent transition-colors cursor-pointer"
+            className="p-1.5 rounded-lg text-[#9A9A9A] hover:text-[#171717] hover:bg-[#F2F0EB] transition-colors cursor-pointer"
+            aria-label="Close menu"
           >
-            <FaTimes className="text-xl" />
+            <FaTimes className="text-base" />
           </button>
         </div>
 
-        {/* User Info */}
+        {/* User */}
         {isAuthenticated && (
-          <div className="p-5 border-b border-border">
+          <div className="px-5 py-4 border-b border-[#E8E5DF] bg-[#F8F7F4]">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-accent/20 flex items-center justify-center">
-                <FaUser className="text-accent text-sm" />
+              <div className="w-9 h-9 rounded-full bg-[#B89B5E]/15 flex items-center justify-center flex-shrink-0">
+                <FaUser className="text-[#B89B5E] text-xs" />
               </div>
-              <div>
-                <p className="text-text-primary font-medium text-sm">{user?.name}</p>
-                <p className="text-text-muted text-xs">{user?.email}</p>
+              <div className="min-w-0">
+                <p className="text-[#171717] text-sm font-semibold truncate">{user?.name}</p>
+                <p className="text-[#9A9A9A] text-xs truncate">{user?.email}</p>
               </div>
             </div>
           </div>
         )}
 
-        {/* Nav Links */}
-        <div className="p-5">
-          <nav className="space-y-1">
-            {navLinks.map(link => (
+        {/* Links */}
+        <nav className="px-4 py-4">
+          {navLinks.map(link => {
+            const active = location.pathname === link.path;
+            return (
               <Link
                 key={link.path}
                 to={link.path}
                 onClick={onClose}
-                className={`block px-4 py-3 rounded-xl text-sm font-medium transition-all duration-300 ${
-                  location.pathname === link.path
-                    ? 'bg-accent/10 text-accent'
-                    : 'text-text-secondary hover:bg-surface-light hover:text-text-primary'
-                }`}
+                className={[
+                  'flex items-center px-4 py-3 rounded-xl text-sm font-medium transition-all duration-200 mb-1',
+                  active
+                    ? 'bg-[#B89B5E]/10 text-[#B89B5E]'
+                    : 'text-[#4B4B4B] hover:bg-[#F2F0EB] hover:text-[#171717]',
+                ].join(' ')}
               >
                 {link.label}
               </Link>
-            ))}
-          </nav>
-        </div>
+            );
+          })}
+        </nav>
 
-        {/* Auth Actions */}
-        <div className="absolute bottom-0 left-0 right-0 p-5 border-t border-border">
+        {/* Auth */}
+        <div className="absolute bottom-0 left-0 right-0 px-4 py-5 border-t border-[#E8E5DF] bg-white space-y-2">
           {isAuthenticated ? (
-            <div className="space-y-2">
+            <>
               <Link
                 to="/profile"
                 onClick={onClose}
-                className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm text-text-secondary hover:bg-surface-light transition-all"
+                className="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm text-[#4B4B4B] hover:bg-[#F2F0EB] transition-all"
               >
-                <FaUser className="text-accent" />
-                Profil
+                <FaUser className="text-[#B89B5E] text-xs" /> My Profile
               </Link>
               <button
                 onClick={handleLogout}
-                className="flex items-center gap-3 w-full px-4 py-3 rounded-xl text-sm text-error hover:bg-error/10 transition-all cursor-pointer"
+                className="flex items-center gap-3 w-full px-4 py-2.5 rounded-xl text-sm text-[#B84A4A] hover:bg-[#B84A4A]/8 transition-all cursor-pointer"
               >
-                <FaSignOutAlt />
-                Chiqish
+                <FaSignOutAlt className="text-xs" /> Sign Out
               </button>
-            </div>
+            </>
           ) : (
-            <div className="space-y-2">
+            <>
               <Link
                 to="/login"
                 onClick={onClose}
-                className="flex items-center justify-center gap-2 w-full px-4 py-3 rounded-xl text-sm font-medium border border-border text-text-primary hover:border-accent/30 transition-all"
+                className="flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded-xl text-sm font-medium border border-[#E8E5DF] text-[#171717] hover:border-[#B89B5E] transition-all"
               >
-                <FaSignInAlt />
-                Kirish
+                <FaSignInAlt className="text-xs" /> Sign In
               </Link>
               <Link
-                to="/register"
+                to="/rooms"
                 onClick={onClose}
-                className="flex items-center justify-center gap-2 w-full px-4 py-3 rounded-xl text-sm font-semibold bg-gradient-to-r from-accent-dark via-accent to-accent-light text-primary-dark transition-all"
+                className="flex items-center justify-center w-full px-4 py-2.5 rounded-xl text-sm font-semibold bg-[#B89B5E] text-white hover:bg-[#9A8048] transition-all"
               >
-                <FaUserPlus />
-                Ro'yxatdan o'tish
+                Book Now
               </Link>
-            </div>
+            </>
           )}
         </div>
       </div>

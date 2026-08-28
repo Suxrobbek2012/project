@@ -1,23 +1,17 @@
 import { useEffect } from 'react';
 import { FaTimes } from 'react-icons/fa';
 
-const Modal = ({ isOpen, onClose, title, children, size = 'md' }) => {
-  const sizeClasses = {
-    sm: 'max-w-md',
-    md: 'max-w-lg',
-    lg: 'max-w-2xl',
-    xl: 'max-w-4xl',
-  };
+const sizes = {
+  sm: 'max-w-md',
+  md: 'max-w-lg',
+  lg: 'max-w-2xl',
+  xl: 'max-w-4xl',
+};
 
+const Modal = ({ isOpen, onClose, title, children, size = 'md' }) => {
   useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'unset';
-    }
-    return () => {
-      document.body.style.overflow = 'unset';
-    };
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+    return () => { document.body.style.overflow = ''; };
   }, [isOpen]);
 
   if (!isOpen) return null;
@@ -25,41 +19,41 @@ const Modal = ({ isOpen, onClose, title, children, size = 'md' }) => {
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center p-4 animate-fade-in"
+      role="dialog"
+      aria-modal="true"
+      aria-label={title}
       onClick={onClose}
     >
       {/* Overlay */}
-      <div className="absolute inset-0 bg-overlay" />
+      <div className="absolute inset-0 bg-[#171717]/60 backdrop-blur-sm" />
 
-      {/* Modal Content */}
+      {/* Panel */}
       <div
-        className={`relative ${sizeClasses[size]} w-full glass rounded-2xl animate-scale-in`}
-        onClick={(e) => e.stopPropagation()}
+        className={`relative ${sizes[size]} w-full bg-white rounded-2xl shadow-xl border border-[#E8E5DF] animate-scale-in`}
+        onClick={e => e.stopPropagation()}
       >
-        {/* Header */}
         {title && (
-          <div className="flex items-center justify-between p-6 border-b border-border">
-            <h3 className="text-xl font-serif font-bold text-text-primary">{title}</h3>
+          <div className="flex items-center justify-between px-6 py-4 border-b border-[#E8E5DF]">
+            <h3 className="font-serif text-lg font-semibold text-[#171717]">{title}</h3>
             <button
               onClick={onClose}
-              className="p-2 rounded-lg text-text-muted hover:text-accent hover:bg-surface-light transition-all cursor-pointer"
+              className="p-1.5 rounded-lg text-[#9A9A9A] hover:text-[#171717] hover:bg-[#F2F0EB] transition-colors cursor-pointer"
+              aria-label="Close"
             >
-              <FaTimes />
+              <FaTimes className="text-sm" />
             </button>
           </div>
         )}
-
-        {/* Body */}
-        <div className="p-6">{children}</div>
-
-        {/* Close button if no title */}
         {!title && (
           <button
             onClick={onClose}
-            className="absolute top-4 right-4 p-2 rounded-lg text-text-muted hover:text-accent hover:bg-surface-light transition-all cursor-pointer"
+            className="absolute top-4 right-4 p-1.5 rounded-lg text-[#9A9A9A] hover:text-[#171717] hover:bg-[#F2F0EB] transition-colors cursor-pointer"
+            aria-label="Close"
           >
-            <FaTimes />
+            <FaTimes className="text-sm" />
           </button>
         )}
+        <div className="p-6">{children}</div>
       </div>
     </div>
   );

@@ -16,10 +16,14 @@ const RoomDetailsComponent = ({ room }) => {
   return (
     <div className="animate-fade-in">
       {/* Gallery */}
-      <div className="relative rounded-2xl overflow-hidden mb-8 h-[400px] md:h-[500px]">
+      <div className="relative rounded-2xl overflow-hidden mb-8 h-[400px] md:h-[500px] bg-surface-light">
         <img
           src={room.images[currentImage]}
           alt={`${room.name} - ${currentImage + 1}`}
+          onError={(e) => {
+            e.target.onerror = null;
+            e.target.src = 'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=800&auto=format&fit=crop';
+          }}
           className="w-full h-full object-cover transition-all duration-500"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-primary/40 to-transparent" />

@@ -4,12 +4,12 @@ import { useLang } from '../../hooks/useLang';
 import { translations as T } from '../../i18n/translations';
 
 const galleryImages = [
-  { url: 'https://images.unsplash.com/photo-1564501049412-61c2a3083791?w=600', alt: 'Lobby',        span: 'col-span-2 row-span-2' },
-  { url: 'https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=400',    alt: 'Restaurant',  span: ''           },
-  { url: 'https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=400', alt: 'Pool',        span: ''           },
-  { url: 'https://images.unsplash.com/photo-1540541338287-41700207dee6?w=400', alt: 'Spa',         span: 'col-span-2' },
-  { url: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=400', alt: 'Exterior',    span: ''           },
-  { url: 'https://images.unsplash.com/photo-1578683010236-d716f9a3f461?w=400', alt: 'Suite',       span: ''           },
+  { url: 'https://images.unsplash.com/photo-1564501049412-61c2a3083791?w=600&auto=format&fit=crop', alt: 'Lobby',       span: 'col-span-2 row-span-2' },
+  { url: 'https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=400&auto=format&fit=crop',    alt: 'Restaurant', span: ''           },
+  { url: 'https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=400&auto=format&fit=crop', alt: 'Pool',       span: ''           },
+  { url: 'https://images.unsplash.com/photo-1540541338287-41700207dee6?w=400&auto=format&fit=crop', alt: 'Spa',        span: 'col-span-2' },
+  { url: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=400&auto=format&fit=crop', alt: 'Exterior',   span: ''           },
+  { url: 'https://images.unsplash.com/photo-1578683010236-d716f9a3f461?w=400&auto=format&fit=crop', alt: 'Suite',      span: ''           },
 ];
 
 const GalleryPreview = () => {

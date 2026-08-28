@@ -16,7 +16,7 @@ const AboutHotel = () => {
           <div className="relative animate-fade-in-left">
             <div className="relative rounded-2xl overflow-hidden">
               <img
-                src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800"
+                src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&auto=format&fit=crop"
                 alt="South Hotel Tashkent"
                 className="w-full h-[500px] object-cover"
               />

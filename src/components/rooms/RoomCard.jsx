@@ -9,10 +9,14 @@ const RoomCard = ({ room }) => {
   return (
     <div className="group bg-surface rounded-2xl overflow-hidden border border-border hover:border-accent/30 transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_20px_40px_-8px_rgba(0,0,0,0.5)]">
       {/* Image */}
-      <div className="relative h-56 overflow-hidden flex-shrink-0">
+      <div className="relative h-56 overflow-hidden flex-shrink-0 bg-surface-light">
         <img
           src={room.images[0]}
           alt={room.name}
+          onError={(e) => {
+            e.target.onerror = null;
+            e.target.src = 'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=800&auto=format&fit=crop';
+          }}
           className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-primary/60 to-transparent" />

@@ -25,7 +25,7 @@ const About = () => {
       {/* Header */}
       <section className="relative pt-32 pb-16 overflow-hidden">
         <div className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: 'url(https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1920)' }} />
+          style={{ backgroundImage: 'url(https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1920&auto=format&fit=crop)' }} />
         <div className="absolute inset-0 bg-gradient-to-b from-primary/80 via-primary/70 to-primary" />
         <div className="relative container-custom text-center z-10">
           <p className="text-accent text-sm font-medium tracking-wider uppercase mb-3 animate-fade-in-down">
@@ -48,7 +48,7 @@ const About = () => {
               <div className="relative">
                 <div className="rounded-2xl overflow-hidden">
                   <img
-                    src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=800"
+                    src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=800&auto=format&fit=crop"
                     alt="South Hotel Tashkent"
                     className="w-full h-[450px] object-cover"
                   />
@@ -165,7 +165,7 @@ const About = () => {
         <div className="container-custom">
           <div className="relative rounded-2xl overflow-hidden p-10 md:p-16 text-center">
             <div className="absolute inset-0 bg-cover bg-center"
-              style={{ backgroundImage: 'url(https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=1920)' }} />
+              style={{ backgroundImage: 'url(https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=1920&auto=format&fit=crop)' }} />
             <div className="absolute inset-0 bg-primary/80" />
             <div className="relative z-10">
               <h2 className="font-serif text-3xl md:text-4xl font-bold text-text-primary mb-4">

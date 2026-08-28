@@ -18,7 +18,7 @@ const Hero = () => {
       {/* Background */}
       <div
         className="absolute inset-0 bg-cover bg-center bg-no-repeat scale-105"
-        style={{ backgroundImage: 'url(https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=1920)' }}
+        style={{ backgroundImage: 'url(https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=1920&auto=format&fit=crop)' }}
       />
       <div className="absolute inset-0 bg-gradient-to-b from-primary/75 via-primary/55 to-primary" />
       <div className="absolute inset-0 bg-gradient-to-r from-primary/40 to-transparent" />

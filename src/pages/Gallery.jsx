@@ -24,7 +24,7 @@ const Gallery = () => {
       {/* Header */}
       <section className="relative pt-32 pb-16 overflow-hidden">
         <div className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: 'url(https://images.unsplash.com/photo-1564501049412-61c2a3083791?w=1920)' }} />
+          style={{ backgroundImage: 'url(https://images.unsplash.com/photo-1564501049412-61c2a3083791?w=1920&auto=format&fit=crop)' }} />
         <div className="absolute inset-0 bg-gradient-to-b from-primary/80 via-primary/70 to-primary" />
         <div className="relative container-custom text-center z-10">
           <p className="text-accent text-sm font-medium tracking-wider uppercase mb-3 animate-fade-in-down">{t(T.galleryPage.tag)}</p>

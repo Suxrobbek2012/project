@@ -1,36 +1,41 @@
 import { Link } from 'react-router-dom';
-import { FaHome, FaArrowRight } from 'react-icons/fa';
+import { FaHome, FaBed } from 'react-icons/fa';
 import Button from '../components/common/Button';
+import { useLang } from '../hooks/useLang';
+import { translations as T } from '../i18n/translations';
 
 const NotFound = () => {
+  const { t } = useLang();
+
   return (
-    <main className="min-h-screen flex items-center justify-center px-4">
-      <div className="text-center max-w-lg animate-fade-in-up">
-        {/* 404 Number */}
-        <div className="mb-8">
-          <h1 className="text-8xl sm:text-9xl font-serif font-bold text-gradient-gold leading-none">
-            404
-          </h1>
+    <main className="min-h-screen flex items-center justify-center px-4 py-24">
+      <div className="text-center animate-fade-in-up max-w-lg">
+        {/* 404 */}
+        <div className="relative mb-6">
+          <p className="text-[160px] font-serif font-bold leading-none text-surface-light select-none">
+            {t(T.notFound.code)}
+          </p>
+          <div className="absolute inset-0 flex items-center justify-center">
+            <div className="w-24 h-24 rounded-2xl bg-accent/10 flex items-center justify-center">
+              <FaBed className="text-accent text-4xl" />
+            </div>
+          </div>
         </div>
 
-        {/* Message */}
-        <h2 className="text-2xl sm:text-3xl font-serif font-bold text-text-primary mb-4">
-          Sahifa topilmadi
-        </h2>
-        <p className="text-text-secondary mb-8 leading-relaxed">
-          Kechirasiz, siz qidirayotgan sahifa mavjud emas yoki boshqa joyga ko'chirilgan.
+        <h1 className="font-serif text-3xl md:text-4xl font-bold text-text-primary mb-4">
+          {t(T.notFound.title)}
+        </h1>
+        <p className="text-text-secondary text-lg mb-10 leading-relaxed">
+          {t(T.notFound.subtitle)}
         </p>
 
-        {/* Actions */}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
           <Link to="/">
-            <Button icon={FaHome}>
-              Bosh sahifaga
-            </Button>
+            <Button size="lg" icon={FaHome}>{t(T.notFound.goHome)}</Button>
           </Link>
           <Link to="/rooms">
-            <Button variant="outline" icon={FaArrowRight} iconPosition="right">
-              Xonalarni ko'rish
+            <Button variant="outline" size="lg" icon={FaBed} iconPosition="right">
+              {t(T.notFound.goRooms)}
             </Button>
           </Link>
         </div>

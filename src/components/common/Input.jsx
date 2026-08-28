@@ -45,7 +45,7 @@ const Input = ({
           placeholder={placeholder}
           disabled={disabled}
           required={required}
-          className={`w-full bg-surface border rounded-xl px-4 py-3 text-text-primary placeholder-text-muted transition-all duration-300 focus:border-accent focus:ring-1 focus:ring-accent/30 ${
+          className={`w-full bg-surface border rounded-xl px-4 py-3 text-text-primary placeholder:text-text-muted transition-all duration-300 focus:border-accent focus:ring-1 focus:ring-accent/30 ${
             Icon ? 'pl-11' : ''
           } ${isPassword ? 'pr-11' : ''} ${
             error ? 'border-error' : 'border-border'

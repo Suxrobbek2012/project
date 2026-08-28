@@ -1,39 +1,28 @@
 import { FaWifi, FaParking, FaSpa, FaSwimmingPool, FaUtensils, FaDumbbell, FaShuttleVan, FaConciergeBell } from 'react-icons/fa';
 import { services } from '../../data/services';
 import useScrollReveal from '../../hooks/useScrollReveal';
+import { useLang } from '../../hooks/useLang';
+import { translations as T } from '../../i18n/translations';
 
-const iconMap = {
-  FaWifi, FaParking, FaSpa, FaSwimmingPool, FaUtensils, FaDumbbell, FaShuttleVan, FaConciergeBell,
-};
+const iconMap = { FaWifi, FaParking, FaSpa, FaSwimmingPool, FaUtensils, FaDumbbell, FaShuttleVan, FaConciergeBell };
 
 const Services = () => {
+  const { t, lang } = useLang();
   const { ref: headerRef, isVisible: headerVisible } = useScrollReveal();
-  const { ref: gridRef, isVisible: gridVisible } = useScrollReveal({ threshold: 0.05 });
+  const { ref: gridRef,   isVisible: gridVisible   } = useScrollReveal({ threshold: 0.05 });
 
   return (
     <section className="section-padding bg-surface/30">
       <div className="container-custom">
-        {/* Header */}
-        <div
-          ref={headerRef}
-          className={`text-center mb-12 reveal ${headerVisible ? 'visible' : ''}`}
-        >
-          <p className="text-accent text-sm font-medium tracking-wider uppercase mb-2">
-            Bizning xizmatlar
-          </p>
+        <div ref={headerRef} className={`text-center mb-12 reveal ${headerVisible ? 'visible' : ''}`}>
+          <p className="text-accent text-sm font-medium tracking-wider uppercase mb-2">{t(T.services.tag)}</p>
           <h2 className="section-title text-text-primary">
-            Premium <span className="text-gradient-gold">Xizmatlar</span>
+            {t(T.services.title1)} <span className="text-gradient-gold">{t(T.services.title2)}</span>
           </h2>
-          <p className="section-subtitle mx-auto">
-            Mehmonlarimizga eng yuqori darajadagi xizmatlarni taqdim etamiz
-          </p>
+          <p className="section-subtitle mx-auto">{t(T.services.subtitle)}</p>
         </div>
 
-        {/* Services Grid */}
-        <div
-          ref={gridRef}
-          className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 reveal ${gridVisible ? 'visible' : ''}`}
-        >
+        <div ref={gridRef} className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 reveal ${gridVisible ? 'visible' : ''}`}>
           {services.map((service, index) => {
             const IconComponent = iconMap[service.icon];
             return (
@@ -46,10 +35,10 @@ const Services = () => {
                   {IconComponent && <IconComponent className="text-xl text-accent" />}
                 </div>
                 <h3 className="text-lg font-semibold text-text-primary mb-2 group-hover:text-accent transition-colors">
-                  {service.title}
+                  {service.title[lang] || service.title.uz}
                 </h3>
                 <p className="text-sm text-text-secondary leading-relaxed">
-                  {service.description}
+                  {service.description[lang] || service.description.uz}
                 </p>
               </div>
             );

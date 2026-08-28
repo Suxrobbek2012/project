@@ -1,8 +1,11 @@
 import { Link } from 'react-router-dom';
 import { FaStar, FaUsers, FaRulerCombined, FaArrowRight } from 'react-icons/fa';
 import { formatPrice, calculateDiscount } from '../../utils/formatPrice';
+import { useLang } from '../../hooks/useLang';
+import { translations as T } from '../../i18n/translations';
 
 const RoomCard = ({ room }) => {
+  const { t } = useLang();
   const discount = calculateDiscount(room.originalPrice, room.price);
 
   return (
@@ -25,7 +28,7 @@ const RoomCard = ({ room }) => {
           )}
           {room.featured && (
             <span className="px-2.5 py-0.5 rounded-md bg-accent/90 text-primary-dark text-xs font-semibold leading-5 backdrop-blur-sm">
-              Tavsiya
+              {t(T.roomCard.featured)}
             </span>
           )}
         </div>
@@ -50,7 +53,7 @@ const RoomCard = ({ room }) => {
         <div className="flex items-center gap-4 mb-4 text-text-muted text-xs">
           <span className="flex items-center gap-1.5">
             <FaUsers className="text-accent" />
-            {room.capacity} kishi
+            {room.capacity} {t(T.roomCard.guests)}
           </span>
           <span className="flex items-center gap-1.5">
             <FaRulerCombined className="text-accent" />
@@ -62,7 +65,7 @@ const RoomCard = ({ room }) => {
         <div className="flex items-center justify-between pt-4 border-t border-border gap-3 flex-wrap">
           <div className="min-w-0">
             <span className="text-xl font-bold text-accent">{formatPrice(room.price)}</span>
-            <span className="text-text-muted text-sm"> / kecha</span>
+            <span className="text-text-muted text-sm"> {t(T.roomCard.perNight)}</span>
             {discount > 0 && (
               <p className="text-text-muted text-xs line-through">{formatPrice(room.originalPrice)}</p>
             )}
@@ -71,7 +74,7 @@ const RoomCard = ({ room }) => {
             to={`/rooms/${room.id}`}
             className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-accent/10 text-accent text-sm font-medium hover:bg-accent hover:text-primary-dark transition-all duration-300 whitespace-nowrap flex-shrink-0"
           >
-            Batafsil
+            {t(T.roomCard.details)}
             <FaArrowRight className="text-xs" />
           </Link>
         </div>

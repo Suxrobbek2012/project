@@ -26,10 +26,17 @@
 }
 
 /* ===== Global Styles ===== */
-* {
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Faqat block elementlarning default margin/padding ni reset qilamiz */
+/* Tailwind preflight buni qisman qiladi, shuning uchun input/button ga tegmaymiz */
+h1, h2, h3, h4, h5, h6, p, ul, ol, li, figure, figcaption, blockquote, dl, dd {
   margin: 0;
   padding: 0;
-  box-sizing: border-box;
 }
 
 html {
@@ -361,12 +368,17 @@ a {
 }
 
 /* ===== Input Reset ===== */
+/* Faqat font merosini qoldiramiz — border/background Tailwind klasslari orqali boshqariladi */
 input, textarea, select, button {
   font-family: inherit;
   font-size: inherit;
   outline: none;
-  border: none;
-  background: none;
+}
+
+/* Select elementining default ko'rinishini saqlaymiz */
+select {
+  -webkit-appearance: auto;
+  appearance: auto;
 }
 
 /* ===== Prevent text from overflowing badges and tags ===== */

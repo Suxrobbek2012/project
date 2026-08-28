@@ -1,15 +1,13 @@
 import { FaCalendarCheck, FaCalendarTimes, FaMoon, FaUsers, FaChild } from 'react-icons/fa';
 import { useBooking } from '../../hooks/useBooking';
 import { useLang } from '../../hooks/useLang';
-import { formatPrice } from '../../utils/formatPrice';
 import { formatDate } from '../../utils/dateUtils';
 import { translations as T } from '../../i18n/translations';
 
 const BookingSummary = ({ room, specialRequests, onSpecialRequestsChange }) => {
   const { t } = useLang();
-  const { booking, getNights, getTotalPrice } = useBooking();
-  const nights     = getNights();
-  const totalPrice = getTotalPrice();
+  const { booking, getNights } = useBooking();
+  const nights = getNights();
 
   return (
     <div>
@@ -24,9 +22,6 @@ const BookingSummary = ({ room, specialRequests, onSpecialRequestsChange }) => {
             <div className="min-w-0">
               <h4 className="font-semibold text-text-primary truncate">{room.name}</h4>
               <p className="text-text-muted text-sm">{room.beds}</p>
-              <p className="text-accent font-semibold mt-1">
-                {formatPrice(room.price)} {t(T.booking.perNight)}
-              </p>
             </div>
           </div>
 
@@ -50,42 +45,18 @@ const BookingSummary = ({ room, specialRequests, onSpecialRequestsChange }) => {
           </div>
         </div>
 
-        {/* Price + special requests */}
-        <div>
-          <div className="glass rounded-xl p-5 mb-4">
-            <h4 className="font-semibold text-text-primary mb-4">{t(T.booking.priceBreak)}</h4>
-            <div className="space-y-3">
-              <div className="flex justify-between text-sm">
-                <span className="text-text-secondary">
-                  {formatPrice(room.price)} × {nights} {t(T.booking.nights)}
-                </span>
-                <span className="text-text-primary">{formatPrice(room.price * nights)}</span>
-              </div>
-              {(booking.adults + booking.children) > 2 && (
-                <div className="flex justify-between text-sm">
-                  <span className="text-text-secondary">{t(T.booking.extraGuest)}</span>
-                  <span className="text-text-primary">{formatPrice(totalPrice - room.price * nights)}</span>
-                </div>
-              )}
-              <div className="flex justify-between pt-3 border-t border-border">
-                <span className="text-text-primary font-semibold">{t(T.booking.total)}</span>
-                <span className="text-xl font-bold text-accent">{formatPrice(totalPrice)}</span>
-              </div>
-            </div>
-          </div>
-
-          <div>
-            <label className="block text-sm font-medium text-text-secondary mb-2">
-              {t(T.booking.specialReq)}
-            </label>
-            <textarea
-              value={specialRequests}
-              onChange={(e) => onSpecialRequestsChange(e.target.value)}
-              placeholder={t(T.booking.specialPH)}
-              rows={3}
-              className="w-full bg-surface border border-border rounded-xl px-4 py-3 text-text-primary placeholder:text-text-muted resize-none focus:border-accent focus:ring-1 focus:ring-accent/30 transition-all"
-            />
-          </div>
+        {/* Special requests */}
+        <div className="flex flex-col justify-start">
+          <label className="block text-sm font-medium text-text-secondary mb-2">
+            {t(T.booking.specialReq)}
+          </label>
+          <textarea
+            value={specialRequests}
+            onChange={(e) => onSpecialRequestsChange(e.target.value)}
+            placeholder={t(T.booking.specialPH)}
+            rows={5}
+            className="w-full bg-surface border border-border rounded-xl px-4 py-3 text-text-primary placeholder:text-text-muted resize-none focus:border-accent focus:ring-1 focus:ring-accent/30 transition-all"
+          />
         </div>
       </div>
     </div>

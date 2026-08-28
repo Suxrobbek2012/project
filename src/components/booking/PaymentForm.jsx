@@ -1,102 +1,79 @@
-import { useState } from 'react';
-import { FaCreditCard, FaUser, FaCalendarAlt, FaLock, FaShieldAlt } from 'react-icons/fa';
+import { FaCheckCircle, FaPhone, FaShieldAlt } from 'react-icons/fa';
 import { useAuth } from '../../hooks/useAuth';
 import { useLang } from '../../hooks/useLang';
-import { validatePaymentForm } from '../../utils/validation';
 import { translations as T } from '../../i18n/translations';
 import Button from '../common/Button';
 
 const PaymentForm = ({ onSubmit, loading }) => {
   const { user } = useAuth();
-  const { t }    = useLang();
+  const { t, lang } = useLang();
 
-  const [formData, setFormData] = useState({ cardNumber:'', cardHolder:'', expiryDate:'', cvv:'' });
-  const [errors,   setErrors]   = useState({});
-
-  const handleChange = (e) => {
-    let { name, value } = e.target;
-    if (name === 'cardNumber') {
-      value = value.replace(/\D/g, '').substring(0, 16);
-      value = value.replace(/(\d{4})/g, '$1 ').trim();
-    }
-    if (name === 'expiryDate') {
-      value = value.replace(/\D/g, '').substring(0, 4);
-      if (value.length > 2) value = value.substring(0,2) + '/' + value.substring(2);
-    }
-    if (name === 'cvv') value = value.replace(/\D/g, '').substring(0, 4);
-
-    setFormData(prev => ({ ...prev, [name]: value }));
-    if (errors[name]) setErrors(prev => ({ ...prev, [name]: '' }));
+  const confirmLabel = {
+    uz: 'Bronni tasdiqlash',
+    ru: 'Подтвердить бронирование',
+    en: 'Confirm Booking',
+  };
+  const infoLabel = {
+    uz: 'Bron tasdiqlash',
+    ru: 'Подтверждение брони',
+    en: 'Booking Confirmation',
+  };
+  const infoDesc = {
+    uz: "Bron qilish so'rovingiz qabul qilinadi. Tez orada siz bilan bog'lanamiz.",
+    ru: 'Ваш запрос на бронирование будет принят. Мы свяжемся с вами в ближайшее время.',
+    en: "Your booking request will be accepted. We'll contact you shortly.",
+  };
+  const contactLabel = {
+    uz: "Qo'ng'iroq qilish",
+    ru: 'Позвонить',
+    en: 'Call Us',
   };
 
-  const handleSubmit = (e) => {
+  const handleConfirm = (e) => {
     e.preventDefault();
-    const { isValid, errors: ve } = validatePaymentForm(formData);
-    if (!isValid) { setErrors(ve); return; }
-    onSubmit(formData, user?.id);
+    // Pass minimal data without card info
+    onSubmit({ cardNumber: '0000000000000000', cardHolder: user?.name || 'Guest' }, user?.id);
   };
-
-  const base = (err) =>
-    `w-full bg-surface border rounded-xl px-4 py-3 text-text-primary placeholder:text-text-muted focus:border-accent focus:ring-1 focus:ring-accent/30 transition-all ${err ? 'border-error' : 'border-border'}`;
 
   return (
     <div>
-      <h3 className="text-xl font-semibold text-text-primary mb-2">{t(T.booking.payTitle)}</h3>
-      <p className="text-text-secondary text-sm mb-6">{t(T.booking.paySubtitle)}</p>
+      <h3 className="text-xl font-semibold text-text-primary mb-2">{infoLabel[lang]}</h3>
+      <p className="text-text-secondary text-sm mb-8">{infoDesc[lang]}</p>
 
-      <form onSubmit={handleSubmit} className="max-w-lg space-y-4">
-        {/* Card number */}
-        <div>
-          <label className="flex items-center gap-2 text-sm font-medium text-text-secondary mb-2">
-            <FaCreditCard className="text-accent text-xs" /> {t(T.booking.cardNumber)}
-          </label>
-          <input type="text" name="cardNumber" value={formData.cardNumber}
-            onChange={handleChange} placeholder="0000 0000 0000 0000"
-            className={base(errors.cardNumber)} />
-          {errors.cardNumber && <p className="mt-1 text-sm text-error">{errors.cardNumber}</p>}
-        </div>
+      <form onSubmit={handleConfirm} className="max-w-lg space-y-4">
 
-        {/* Card holder */}
-        <div>
-          <label className="flex items-center gap-2 text-sm font-medium text-text-secondary mb-2">
-            <FaUser className="text-accent text-xs" /> {t(T.booking.cardHolder)}
-          </label>
-          <input type="text" name="cardHolder" value={formData.cardHolder}
-            onChange={handleChange} placeholder="AZIZ KARIMOV"
-            className={`${base(errors.cardHolder)} uppercase`} />
-          {errors.cardHolder && <p className="mt-1 text-sm text-error">{errors.cardHolder}</p>}
-        </div>
-
-        {/* Expiry + CVV */}
-        <div className="grid grid-cols-2 gap-4">
-          <div>
-            <label className="flex items-center gap-2 text-sm font-medium text-text-secondary mb-2">
-              <FaCalendarAlt className="text-accent text-xs" /> {t(T.booking.expiry)}
-            </label>
-            <input type="text" name="expiryDate" value={formData.expiryDate}
-              onChange={handleChange} placeholder="OO/YY"
-              className={base(errors.expiryDate)} />
-            {errors.expiryDate && <p className="mt-1 text-sm text-error">{errors.expiryDate}</p>}
-          </div>
-          <div>
-            <label className="flex items-center gap-2 text-sm font-medium text-text-secondary mb-2">
-              <FaLock className="text-accent text-xs" /> {t(T.booking.cvv)}
-            </label>
-            <input type="password" name="cvv" value={formData.cvv}
-              onChange={handleChange} placeholder="•••"
-              className={base(errors.cvv)} />
-            {errors.cvv && <p className="mt-1 text-sm text-error">{errors.cvv}</p>}
+        {/* User info card */}
+        <div className="p-5 rounded-2xl bg-surface border border-border space-y-3">
+          <div className="flex items-center gap-3">
+            <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center flex-shrink-0">
+              <FaCheckCircle className="text-accent text-lg" />
+            </div>
+            <div>
+              <p className="text-text-primary font-semibold">{user?.name}</p>
+              <p className="text-text-muted text-sm">{user?.email}</p>
+            </div>
           </div>
         </div>
 
-        {/* SSL note */}
-        <div className="flex items-center gap-2 p-3 rounded-xl bg-accent/5 text-text-muted text-xs">
+        {/* Phone contact */}
+        <div className="flex items-center gap-4 p-4 rounded-xl bg-accent/5 border border-accent/20">
+          <FaPhone className="text-accent flex-shrink-0" />
+          <div className="flex-1 min-w-0">
+            <p className="text-text-secondary text-xs mb-0.5">{contactLabel[lang]}</p>
+            <a href="tel:+998955100005" className="text-accent font-semibold text-sm hover:text-accent-light transition-colors">
+              +998 95 510 00 05
+            </a>
+          </div>
+        </div>
+
+        {/* Security note */}
+        <div className="flex items-center gap-2 p-3 rounded-xl bg-surface text-text-muted text-xs">
           <FaShieldAlt className="text-accent flex-shrink-0" />
           <span>{t(T.booking.secure)}</span>
         </div>
 
-        <Button type="submit" fullWidth size="lg" loading={loading} icon={FaLock}>
-          {t(T.booking.payBtn)}
+        <Button type="submit" fullWidth size="lg" loading={loading} icon={FaCheckCircle}>
+          {confirmLabel[lang]}
         </Button>
       </form>
     </div>

@@ -16,7 +16,7 @@ Saryo is the **UI/Frontend developer** responsible for the entire visual layer o
 - **Home Page** — full landing page composition
 - **Hero** — full-screen hero with background image, headline, CTAs, stats
 - **Booking Search UI** — check-in, check-out, guests, search button
-- **Featured Rooms** — grid of room cards for homepage
+- **Featured Rooms** — grid of room cards for 
 - **Services** — service cards with icons and descriptions
 - **About Hotel** — hotel story, images, highlights
 - **Testimonials** — carousel with ratings, avatars, comments

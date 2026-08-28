@@ -1,6 +1,5 @@
 import { useLocation, Link } from 'react-router-dom';
 import { FaCheckCircle, FaCalendarCheck, FaMoon, FaUsers, FaHome, FaUser } from 'react-icons/fa';
-import { formatPrice } from '../utils/formatPrice';
 import { formatDate } from '../utils/dateUtils';
 import { useLang } from '../hooks/useLang';
 import { translations as T } from '../i18n/translations';
@@ -70,7 +69,9 @@ const BookingSuccess = () => {
             ))}
             <div className="flex items-center justify-between pt-3 border-t border-border">
               <span className="text-text-primary font-semibold">{t(T.bookingSuccess.total)}</span>
-              <span className="text-xl font-bold text-accent">{formatPrice(data.totalPrice)}</span>
+              <a href="tel:+998955100005" className="text-accent font-semibold hover:text-accent-light transition-colors">
+                +998 95 510 00 05
+              </a>
             </div>
           </div>
         </div>

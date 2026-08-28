@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { FaStar, FaUsers, FaRulerCombined, FaBed, FaBuilding, FaChevronLeft, FaChevronRight } from 'react-icons/fa';
-import { formatPrice, calculateDiscount } from '../../utils/formatPrice';
+import { FaStar, FaUsers, FaRulerCombined, FaBed, FaBuilding, FaChevronLeft, FaChevronRight, FaPhone } from 'react-icons/fa';
 import { useLang } from '../../hooks/useLang';
 import { translations as T } from '../../i18n/translations';
 import RoomAmenities from './RoomAmenities';
@@ -10,7 +9,6 @@ import Button from '../common/Button';
 const RoomDetailsComponent = ({ room }) => {
   const { t } = useLang();
   const [currentImage, setCurrentImage] = useState(0);
-  const discount = calculateDiscount(room.originalPrice, room.price);
 
   const nextImage = () => setCurrentImage(p => (p + 1) % room.images.length);
   const prevImage = () => setCurrentImage(p => (p - 1 + room.images.length) % room.images.length);
@@ -43,16 +41,10 @@ const RoomDetailsComponent = ({ room }) => {
             </button>
           ))}
         </div>
-
-        {discount > 0 && (
-          <div className="absolute top-4 left-4">
-            <span className="px-3 py-1 rounded-lg bg-error/90 text-white text-sm font-semibold">-{discount}%</span>
-          </div>
-        )}
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        {/* Main */}
+        {/* Main info */}
         <div className="lg:col-span-2">
           <div className="flex flex-wrap items-start justify-between gap-4 mb-6">
             <div>
@@ -64,7 +56,7 @@ const RoomDetailsComponent = ({ room }) => {
                   ))}
                 </div>
                 <span className="text-text-secondary text-sm">
-                  {room.rating} ({T.roomDetails.reviews.uz?.(room.reviews) || `${room.reviews} sharh`})
+                  {room.rating} ({room.reviews} {t(T.roomDetails.reviews) || 'sharh'})
                 </span>
               </div>
             </div>
@@ -73,10 +65,10 @@ const RoomDetailsComponent = ({ room }) => {
           {/* Quick stats */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
             {[
-              { icon: FaUsers,         label: t(T.roomDetails.capacity),    value: `${room.capacity} ${t(T.roomDetails.guests)}` },
-              { icon: FaRulerCombined, label: t(T.roomDetails.size),        value: `${room.size} m²`   },
-              { icon: FaBed,           label: t(T.roomDetails.bed),         value: room.beds           },
-              { icon: FaBuilding,      label: t(T.roomDetails.floor),       value: room.floor          },
+              { icon: FaUsers,         label: t(T.roomDetails.capacity), value: `${room.capacity} ${t(T.roomDetails.guests)}` },
+              { icon: FaRulerCombined, label: t(T.roomDetails.size),     value: `${room.size} m²` },
+              { icon: FaBed,           label: t(T.roomDetails.bed),      value: room.beds          },
+              { icon: FaBuilding,      label: t(T.roomDetails.floor),    value: room.floor         },
             ].map((info, i) => (
               <div key={i} className="p-4 rounded-xl bg-surface border border-border overflow-hidden">
                 <info.icon className="text-accent mb-2 flex-shrink-0" />
@@ -94,21 +86,26 @@ const RoomDetailsComponent = ({ room }) => {
           <RoomAmenities amenities={room.amenities} />
         </div>
 
-        {/* Sidebar */}
+        {/* Sidebar — no price, only contact & book */}
         <div className="lg:col-span-1">
-          <div className="sticky top-24 glass rounded-2xl p-6">
-            <div className="text-center mb-6">
-              <div className="flex items-center justify-center gap-2 mb-1">
-                <span className="text-3xl font-bold text-accent">{formatPrice(room.price)}</span>
-                <span className="text-text-muted">{t(T.roomDetails.perNight)}</span>
-              </div>
-              {discount > 0 && (
-                <p className="text-text-muted text-sm line-through">{formatPrice(room.originalPrice)}</p>
-              )}
-            </div>
+          <div className="sticky top-24 glass rounded-2xl p-6 space-y-4">
+
+            {/* Book button */}
             <Link to={`/booking/${room.id}`}>
-              <Button fullWidth size="lg" className="mb-4 animate-pulse-gold">{t(T.roomDetails.bookNow)}</Button>
+              <Button fullWidth size="lg" className="animate-pulse-gold">
+                {t(T.roomDetails.bookNow)}
+              </Button>
             </Link>
+
+            {/* Phone */}
+            <a
+              href="tel:+998955100005"
+              className="flex items-center justify-center gap-2 w-full px-4 py-3 rounded-xl border border-border bg-surface hover:border-accent/40 hover:text-accent transition-all text-text-secondary text-sm font-medium"
+            >
+              <FaPhone className="text-accent flex-shrink-0" />
+              +998 95 510 00 05
+            </a>
+
             <p className="text-center text-text-muted text-xs">{t(T.roomDetails.freeCancel)}</p>
           </div>
         </div>

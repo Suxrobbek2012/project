@@ -10,7 +10,7 @@ import { translations as T } from '../i18n/translations';
 const Rooms = () => {
   const { t, lang } = useLang();
 
-  const [filters, setFilters] = useState({ type: 'all', priceRange: 'all', capacity: 'all' });
+  const [filters, setFilters] = useState({ type: 'all', capacity: 'all' });
   const [sort, setSort] = useState('recommended');
 
   const handleFilterChange = (key, value) => setFilters(prev => ({ ...prev, [key]: value }));
@@ -29,30 +29,19 @@ const Rooms = () => {
   const filteredRooms = useMemo(() => {
     let result = [...rooms];
     if (filters.type !== 'all') result = result.filter(r => r.type === filters.type);
-    if (filters.priceRange !== 'all') {
-      if (filters.priceRange.includes('+')) {
-        const min = parseInt(filters.priceRange);
-        result = result.filter(r => r.price >= min);
-      } else {
-        const [min, max] = filters.priceRange.split('-').map(Number);
-        result = result.filter(r => r.price >= min && r.price <= max);
-      }
-    }
     if (filters.capacity !== 'all') {
       const max = parseInt(filters.capacity);
       result = result.filter(r => r.capacity <= max);
     }
     switch (sort) {
-      case 'price-low':  result.sort((a,b) => a.price - b.price); break;
-      case 'price-high': result.sort((a,b) => b.price - a.price); break;
-      case 'rating':     result.sort((a,b) => b.rating - a.rating); break;
-      case 'size':       result.sort((a,b) => b.size - a.size); break;
-      default:           result.sort((a,b) => (b.featured?1:0)-(a.featured?1:0));
+      case 'rating': result.sort((a,b) => b.rating - a.rating); break;
+      case 'size':   result.sort((a,b) => b.size - a.size); break;
+      default:       result.sort((a,b) => (b.featured?1:0)-(a.featured?1:0));
     }
     return result;
   }, [filters, sort]);
 
-  const handleReset = () => { setFilters({ type: 'all', priceRange: 'all', capacity: 'all' }); setSort('recommended'); };
+  const handleReset = () => { setFilters({ type: 'all', capacity: 'all' }); setSort('recommended'); };
 
   const foundLabel = T.roomsPage.found[lang]?.(filteredRooms.length) ?? `${filteredRooms.length} ta xona`;
 

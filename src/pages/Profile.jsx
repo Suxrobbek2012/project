@@ -8,7 +8,6 @@ import {
 import { useAuth } from '../hooks/useAuth';
 import { useBooking } from '../hooks/useBooking';
 import { useLang } from '../hooks/useLang';
-import { formatPrice } from '../utils/formatPrice';
 import { formatDate } from '../utils/dateUtils';
 import { translations as T } from '../i18n/translations';
 import Button from '../components/common/Button';
@@ -212,7 +211,12 @@ const Profile = () => {
                           <span className="font-mono text-text-muted/70">{b.id}</span>
                         </div>
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                          <span className="text-lg font-bold text-accent">{formatPrice(b.totalPrice)}</span>
+                          <a
+                            href="tel:+998955100005"
+                            className="inline-flex items-center gap-1.5 text-sm text-accent hover:text-accent-light transition-colors"
+                          >
+                            +998 95 510 00 05
+                          </a>
                           {(b.status === 'confirmed' || b.status === 'pending') && (
                             <button onClick={() => handleCancel(b.id)}
                               className="text-xs text-error hover:text-error/80 border border-error/30 hover:border-error/60 px-3 py-1.5 rounded-lg transition-all cursor-pointer">

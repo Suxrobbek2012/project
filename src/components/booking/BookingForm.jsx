@@ -9,13 +9,24 @@ import PaymentForm from './PaymentForm';
 import Button from '../common/Button';
 import { FaArrowRight, FaArrowLeft, FaCheck } from 'react-icons/fa';
 
+const CONFIRM_STEP = {
+  uz: 'Tasdiqlash',
+  ru: 'Подтверждение',
+  en: 'Confirm',
+};
+
 const BookingForm = ({ room, onComplete }) => {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const [currentStep, setCurrentStep] = useState(0);
   const [loading,     setLoading]     = useState(false);
   const { booking, setDates, setGuests, setSpecialRequests, confirmBooking } = useBooking();
 
-  const steps = [t(T.booking.step1), t(T.booking.step2), t(T.booking.step3), t(T.booking.step4)];
+  const steps = [
+    t(T.booking.step1),
+    t(T.booking.step2),
+    t(T.booking.step3),
+    CONFIRM_STEP[lang] || CONFIRM_STEP.uz,
+  ];
 
   const goNext = () => setCurrentStep(p => Math.min(p + 1, steps.length - 1));
   const goBack = () => setCurrentStep(p => Math.max(p - 1, 0));
@@ -40,7 +51,7 @@ const BookingForm = ({ room, onComplete }) => {
           <div key={i} className="flex items-center flex-1">
             <div className="flex flex-col items-center">
               <div className={`w-10 h-10 rounded-full flex items-center justify-center text-sm font-semibold transition-all duration-300 ${
-                i < currentStep  ? 'bg-accent text-primary-dark' :
+                i < currentStep   ? 'bg-accent text-primary-dark' :
                 i === currentStep ? 'bg-accent/20 text-accent border-2 border-accent' :
                 'bg-surface-light text-text-muted border border-border'
               }`}>

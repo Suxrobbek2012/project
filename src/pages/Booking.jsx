@@ -1,11 +1,10 @@
 import { useEffect } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
-import { FaArrowLeft } from 'react-icons/fa';
+import { FaArrowLeft, FaPhone } from 'react-icons/fa';
 import { useAuth } from '../hooks/useAuth';
 import { useBooking } from '../hooks/useBooking';
 import { useLang } from '../hooks/useLang';
 import { getRoomById } from '../data/rooms';
-import { formatPrice } from '../utils/formatPrice';
 import { translations as T } from '../i18n/translations';
 import BookingForm from '../components/booking/BookingForm';
 import Button from '../components/common/Button';
@@ -88,8 +87,10 @@ const Booking = () => {
             <p className="text-text-muted text-sm truncate">{room.beds} · {room.size} m²</p>
           </div>
           <div className="text-right flex-shrink-0">
-            <p className="text-xl font-bold text-accent">{formatPrice(room.price)}</p>
-            <p className="text-text-muted text-xs">{t(T.booking.perNight)}</p>
+            <a href="tel:+998955100005" className="flex items-center gap-1.5 text-accent text-sm font-medium hover:text-accent-light transition-colors">
+              <FaPhone className="text-xs" />
+              +998 95 510 00 05
+            </a>
           </div>
         </div>
 

@@ -14,10 +14,9 @@ const About = () => {
   const { t } = useLang();
 
   const stats = [
-    { icon: FaStar,      value: '5.0',    label: t(T.aboutPage.statsRating) },
-    { icon: FaShieldAlt, value: '15+',    label: t(T.aboutPage.statsExp)    },
-    { icon: FaCrown,     value: '200+',   label: t(T.aboutPage.statsRooms)  },
-    { icon: FaUsers,     value: '50,000+',label: t(T.aboutPage.statsGuests) },
+    { icon: FaShieldAlt, value: '7+',    label: t(T.aboutPage.statsExp)    },
+    { icon: FaCrown,     value: '30+',   label: t(T.aboutPage.statsRooms)  },
+    { icon: FaUsers,     value: '5,000+',label: t(T.aboutPage.statsGuests) },
   ];
 
   return (
@@ -48,7 +47,7 @@ const About = () => {
               <div className="relative">
                 <div className="rounded-2xl overflow-hidden">
                   <img
-                    src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=800&auto=format&fit=crop"
+                    src="/img/interior.JPG"
                     alt="South Hotel Tashkent"
                     className="w-full h-[450px] object-cover"
                   />
@@ -57,7 +56,7 @@ const About = () => {
                   <div className="flex items-center gap-3">
                     <FaHeart className="text-accent text-2xl" />
                     <div>
-                      <p className="text-text-primary font-bold text-lg">50,000+</p>
+                      <p className="text-text-primary font-bold text-lg">5,000+</p>
                       <p className="text-text-muted text-sm">{t(T.aboutPage.statsGuests)}</p>
                     </div>
                   </div>
@@ -91,7 +90,7 @@ const About = () => {
       {/* Stats */}
       <section className="py-16 bg-surface/30">
         <div className="container-custom">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {stats.map((s, i) => (
               <div key={i}
                 className="text-center p-6 rounded-2xl border border-border hover:border-accent/30 transition-all animate-fade-in-up"

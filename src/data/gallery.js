@@ -1,34 +1,58 @@
-const F = '?auto=format&fit=crop';
-
 export const galleryCategories = [
   { value: 'all',        label: { uz: 'Barchasi',           ru: 'Все',          en: 'All'           } },
   { value: 'rooms',      label: { uz: 'Xonalar',            ru: 'Номера',       en: 'Rooms'         } },
   { value: 'restaurant', label: { uz: 'Restoran',           ru: 'Ресторан',     en: 'Restaurant'    } },
-  { value: 'spa',        label: { uz: 'Spa & Wellness',     ru: 'Spa & Велнес', en: 'Spa & Wellness'} },
-  { value: 'pool',       label: { uz: 'Basseyn',            ru: 'Бассейн',      en: 'Pool'          } },
-  { value: 'lobby',      label: { uz: 'Lobby',              ru: 'Лобби',        en: 'Lobby'         } },
   { value: 'exterior',   label: { uz: "Tashqi ko'rinish",   ru: 'Экстерьер',    en: 'Exterior'      } },
+  { value: 'lobby',      label: { uz: 'Qabulxona',          ru: 'Ресепшн',      en: 'Reception'     } },
+  { value: 'facilities', label: { uz: 'Xizmatlar',          ru: 'Удобства',     en: 'Facilities'    } },
 ];
 
 export const galleryImages = [
-  { id: 1,  url: `https://images.unsplash.com/photo-1564501049412-61c2a3083791?w=800${F}`, alt: 'Hashamatli lobby',           category: 'lobby'      },
-  { id: 2,  url: `https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=800${F}`, alt: 'Standard xona',             category: 'rooms'      },
-  { id: 3,  url: `https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=800${F}`,    alt: 'Restoran zali',             category: 'restaurant' },
-  { id: 4,  url: `https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800${F}`, alt: 'Tashqi basseyn',            category: 'pool'       },
-  { id: 5,  url: `https://images.unsplash.com/photo-1540541338287-41700207dee6?w=800${F}`, alt: 'Spa markazi',               category: 'spa'        },
-  { id: 6,  url: `https://images.unsplash.com/photo-1590490360182-c33d955bc50c?w=800${F}`, alt: 'Deluxe xona',               category: 'rooms'      },
-  { id: 7,  url: `https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800${F}`, alt: "Mehmonxona tashqi ko'rinishi", category: 'exterior' },
-  { id: 8,  url: `https://images.unsplash.com/photo-1578683010236-d716f9a3f461?w=800${F}`, alt: 'Suite xona',                category: 'rooms'      },
-  { id: 9,  url: `https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800${F}`, alt: 'Mehmonxona binosi',         category: 'exterior'   },
-  { id: 10, url: `https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=800${F}`, alt: 'Yotoqxona interyeri',       category: 'rooms'      },
-  { id: 11, url: `https://images.unsplash.com/photo-1560448204-603b3fc33ddc?w=800${F}`,    alt: 'Jacuzzi',                   category: 'spa'        },
-  { id: 12, url: `https://images.unsplash.com/photo-1505691723518-36a5ac3be353?w=800${F}`, alt: 'Premium yotoqxona',         category: 'rooms'      },
-  { id: 13, url: `https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?w=800${F}`, alt: 'Oilaviy xona',              category: 'rooms'      },
-  { id: 14, url: `https://images.unsplash.com/photo-1584132967334-10e028bd69f7?w=800${F}`, alt: 'Zamonaviy hammom',          category: 'rooms'      },
-  { id: 15, url: `https://images.unsplash.com/photo-1582719508461-905c673771fd?w=800${F}`, alt: 'Penthouse xona',            category: 'rooms'      },
-  { id: 16, url: `https://images.unsplash.com/photo-1544148103-0773bf10d330?w=800${F}`,    alt: 'Restoran taomlar',          category: 'restaurant' },
-  { id: 17, url: `https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=800${F}`, alt: 'Banket zali',               category: 'restaurant' },
-  { id: 18, url: `https://images.unsplash.com/photo-1591088398332-8a7791972843?w=800${F}`, alt: 'Hashamatli yashash xonasi', category: 'rooms'      },
-  { id: 19, url: `https://images.unsplash.com/photo-1540555700478-4be289fbec6d?w=800${F}`, alt: 'Ichki basseyn',             category: 'pool'       },
-  { id: 20, url: `https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=800${F}`, alt: 'Presidential suite',        category: 'rooms'      },
+  // Xonalar
+  { id: 1,  url: '/img/double1.JPG',       alt: 'Ikki kishilik xona',         category: 'rooms'      },
+  { id: 2,  url: '/img/double2.JPG',       alt: 'Deluxe xona',                category: 'rooms'      },
+  { id: 3,  url: '/img/double3.JPG',       alt: 'Standart ikki kishilik',     category: 'rooms'      },
+  { id: 4,  url: '/img/airoom.jpg',        alt: 'Suite xona',                 category: 'rooms'      },
+  { id: 5,  url: '/img/single1.jpg',       alt: 'Bir kishilik xona',          category: 'rooms'      },
+  { id: 6,  url: '/img/single2.jpg',       alt: 'Single standart',            category: 'rooms'      },
+  { id: 7,  url: '/img/triple1.jpg',       alt: 'Uch kishilik xona',          category: 'rooms'      },
+  { id: 8,  url: '/img/triple2.jpg',       alt: 'Triple deluxe',              category: 'rooms'      },
+  { id: 9,  url: '/img/twin1.jpg',         alt: 'Twin xona',                  category: 'rooms'      },
+  { id: 10, url: '/img/twin2.jpg',         alt: 'Twin standart',              category: 'rooms'      },
+  { id: 11, url: '/img/roomfamily.jpg',    alt: 'Oilaviy xona',               category: 'rooms'      },
+  { id: 12, url: '/img/double5.JPG',       alt: 'Hashamatli xona',            category: 'rooms'      },
+  { id: 13, url: '/img/double6.JPG',       alt: 'Premium xona',               category: 'rooms'      },
+  { id: 14, url: '/img/double7.jpg',       alt: 'Zamonaviy xona',             category: 'rooms'      },
+  { id: 15, url: '/img/double9.JPG',       alt: 'Komfortli xona',             category: 'rooms'      },
+  
+  // Restoran
+  { id: 16, url: '/img/breakfast.jpg',     alt: 'Nonushta',                   category: 'restaurant' },
+  { id: 17, url: '/img/restarant1.JPG',    alt: 'Restoran zali',              category: 'restaurant' },
+  { id: 18, url: '/img/restarant2.JPG',    alt: 'Ovqatlanish joyi',           category: 'restaurant' },
+  { id: 19, url: '/img/restarant3.JPG',    alt: 'Restoran interyeri',         category: 'restaurant' },
+  { id: 20, url: '/img/restarant6.jpg',    alt: 'Taomlar',                    category: 'restaurant' },
+  { id: 21, url: '/img/restarant7.jpg',    alt: 'Oshxona',                    category: 'restaurant' },
+  { id: 22, url: '/img/bar2.PNG',          alt: 'Bar',                        category: 'restaurant' },
+  { id: 23, url: '/img/hall1.jpg',         alt: 'Banket zali',                category: 'restaurant' },
+  { id: 24, url: '/img/hall2.jpg',         alt: 'Tadbir zali',                category: 'restaurant' },
+  
+  // Tashqi ko'rinish
+  { id: 25, url: '/img/hero.jpg',          alt: "Mehmonxona tashqi ko'rinishi", category: 'exterior' },
+  { id: 26, url: '/img/exterior1.jpg',     alt: 'Bino fasadi',                category: 'exterior'   },
+  { id: 27, url: '/img/exterior2.jpg',     alt: 'Kirish',                     category: 'exterior'   },
+  { id: 28, url: '/img/exterior3.jpg',     alt: 'Tashqi ko\'rinish',          category: 'exterior'   },
+  { id: 29, url: '/img/exterior4.JPG',     alt: 'Binoning frontali',          category: 'exterior'   },
+  { id: 30, url: '/img/aboutus.jpg',       alt: 'Mehmonxona',                 category: 'exterior'   },
+  
+  // Qabulxona / Lobby
+  { id: 31, url: '/img/reception1.JPG',    alt: 'Qabulxona',                  category: 'lobby'      },
+  { id: 32, url: '/img/reception3.JPG',    alt: 'Reception',                  category: 'lobby'      },
+  { id: 33, url: '/img/interior.JPG',      alt: 'Ichki interyeri',            category: 'lobby'      },
+  { id: 34, url: '/img/interior2.JPG',     alt: 'Lobby',                      category: 'lobby'      },
+  
+  // Xizmatlar
+  { id: 35, url: '/img/housemaid1.JPG',    alt: 'Xona tozalash xizmati',      category: 'facilities' },
+  { id: 36, url: '/img/housemaid2.JPG',    alt: 'Tozalik',                    category: 'facilities' },
+  { id: 37, url: '/img/towelbird.JPG',     alt: 'Sochiq bezagi',              category: 'facilities' },
+  { id: 38, url: '/img/towelbird2.JPG',    alt: 'Dekor',                      category: 'facilities' },
 ];

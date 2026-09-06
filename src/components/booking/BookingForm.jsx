@@ -34,7 +34,7 @@ const BookingForm = ({ room, onComplete }) => {
   const handlePayment = async (paymentData, userId) => {
     setLoading(true);
     try {
-      const result = await confirmBooking(userId, paymentData);
+      const result = await confirmBooking(paymentData, userId);
       onComplete(result);
     } catch (err) {
       console.error('Booking error:', err);

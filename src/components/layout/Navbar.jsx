@@ -28,25 +28,27 @@ const LangDropdown = ({ lang, setLang }) => {
     <div ref={ref} className="relative">
       <button
         onClick={() => setOpen(o => !o)}
-        className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-text-secondary hover:text-accent hover:bg-surface-light/50 transition-all text-sm font-medium cursor-pointer select-none"
+        style={{ color: '#1a1a1a' }}
+        className="flex items-center gap-1.5 px-3 py-2 rounded-xl hover:text-accent hover:bg-gray-100 transition-all text-sm font-medium cursor-pointer select-none"
         aria-label="Select language"
         aria-expanded={open}
       >
         <FaGlobe className="text-accent text-xs flex-shrink-0" />
-        <span>{current.short}</span>
+        <span className="font-semibold" style={{ color: '#1a1a1a' }}>{current.short}</span>
         <FaChevronDown className={`text-[10px] transition-transform duration-200 ${open ? 'rotate-180' : ''}`} />
       </button>
 
       {open && (
-        <div className="absolute right-0 top-full mt-2 w-36 glass rounded-xl py-1 shadow-xl shadow-black/40 z-50 animate-fade-in">
+        <div className="absolute right-0 top-full mt-2 w-36 bg-white rounded-xl py-1 shadow-xl border border-gray-200 z-50 animate-fade-in">
           {LANGS.map(l => (
             <button
               key={l.code}
               onClick={() => { setLang(l.code); setOpen(false); }}
+              style={{ color: lang === l.code ? '#fdc500' : '#1a1a1a' }}
               className={`w-full text-left px-4 py-2.5 text-sm transition-colors cursor-pointer ${
                 lang === l.code
-                  ? 'text-accent font-semibold bg-accent/5'
-                  : 'text-text-secondary hover:text-text-primary hover:bg-surface-light/50'
+                  ? 'font-semibold bg-accent/10'
+                  : 'hover:text-accent hover:bg-gray-100'
               }`}
             >
               {l.label}
@@ -74,16 +76,19 @@ const Navbar = () => {
 
   useEffect(() => { setMobileOpen(false); }, [location]);
 
-  const navBg = scrolled || !isHeroPage
-    ? 'bg-primary/95 backdrop-blur-xl shadow-lg shadow-black/20 py-3'
-    : 'bg-transparent py-5';
+  // Header oq rangda va har doim ko'rinishi kerak
+  const navBg = 'bg-white shadow-md py-3';
 
   const navLinks = [
-    { path: '/',        label: t(T.nav.home)    },
-    { path: '/rooms',   label: t(T.nav.rooms)   },
-    { path: '/gallery', label: t(T.nav.gallery) },
-    { path: '/about',   label: t(T.nav.about)   },
-    { path: '/contact', label: t(T.nav.contact) },
+    { path: '/',           label: t(T.nav.home)        },
+    { path: '/rooms',      label: t(T.nav.reservations)},
+    { path: '/about',      label: t(T.nav.about)       },
+    { path: '/facilities', label: t(T.nav.facilities)  },
+    { path: '/restaurant', label: t(T.nav.restaurant)  },
+    { path: '/rooms',      label: t(T.nav.rooms)       },
+    { path: '/gallery',    label: t(T.nav.gallery)     },
+    { path: '/reviews',    label: t(T.nav.reviews)     },
+    { path: '/contact',    label: t(T.nav.contact)     },
   ];
 
   return (
@@ -98,21 +103,20 @@ const Navbar = () => {
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2 group flex-shrink-0" aria-label="South Hotel Tashkent">
             <img
-              src="/logo.svg"
+              src="/logo.jpg"
               alt="South Hotel Tashkent"
-              className="h-10 w-auto transition-transform duration-300 group-hover:scale-105"
+              className="h-12 w-auto transition-transform duration-300 group-hover:scale-105 object-contain"
             />
           </Link>
 
           {/* Desktop links */}
-          <div className="hidden lg:flex items-center gap-7 flex-1 justify-center">
+          <div className="hidden lg:flex items-center gap-6 flex-1 justify-center">
             {navLinks.map(link => (
               <Link
                 key={link.path}
                 to={link.path}
-                className={`relative text-sm font-medium tracking-wide transition-colors duration-300 hover:text-accent whitespace-nowrap ${
-                  location.pathname === link.path ? 'text-accent' : 'text-text-secondary'
-                }`}
+                style={{ color: location.pathname === link.path ? '#fdc500' : '#1a1a1a' }}
+                className={`relative text-sm font-semibold tracking-wide transition-colors duration-300 hover:text-accent whitespace-nowrap`}
               >
                 {link.label}
                 {location.pathname === link.path && (
@@ -130,14 +134,15 @@ const Navbar = () => {
               <div className="flex items-center gap-2">
                 <Link
                   to="/profile"
-                  className="flex items-center gap-2 px-4 py-2 rounded-xl bg-surface-light border border-border hover:border-accent/30 text-text-primary text-sm transition-all duration-300 whitespace-nowrap"
+                  style={{ color: '#1a1a1a' }}
+                  className="flex items-center gap-2 px-4 py-2 rounded-xl bg-gray-100 border border-gray-200 hover:border-accent/30 text-sm font-semibold transition-all duration-300 whitespace-nowrap"
                 >
                   <FaUser className="text-accent text-xs flex-shrink-0" />
                   <span className="max-w-[90px] truncate">{user?.name?.split(' ')[0]}</span>
                 </Link>
                 <button
                   onClick={logout}
-                  className="p-2.5 rounded-xl text-text-muted hover:text-error hover:bg-error/10 transition-all cursor-pointer"
+                  className="p-2.5 rounded-xl text-gray-700 hover:text-error hover:bg-error/10 transition-all cursor-pointer"
                   title={t(T.nav.logout)}
                   aria-label={t(T.nav.logout)}
                 >
@@ -147,7 +152,8 @@ const Navbar = () => {
             ) : (
               <Link
                 to="/login"
-                className="px-4 py-2.5 text-sm font-medium text-text-secondary hover:text-accent transition-colors whitespace-nowrap"
+                style={{ color: '#1a1a1a' }}
+                className="px-4 py-2.5 text-sm font-semibold hover:text-accent transition-colors whitespace-nowrap"
               >
                 {t(T.nav.login)}
               </Link>
@@ -166,7 +172,8 @@ const Navbar = () => {
             <LangDropdown lang={lang} setLang={setLang} />
             <button
               onClick={() => setMobileOpen(true)}
-              className="p-2.5 rounded-xl text-text-primary hover:bg-surface-light transition-all cursor-pointer"
+              style={{ color: '#1a1a1a' }}
+              className="p-2.5 rounded-xl hover:bg-gray-100 transition-all cursor-pointer"
               aria-label={t(T.nav.openMenu)}
             >
               <FaBars className="text-xl" />

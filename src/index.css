@@ -4,22 +4,25 @@
 /* ===== CSS Custom Properties ===== */
 @theme {
   --color-primary: #1a1a2e;
-  --color-primary-light: #16213e;
+  --color-primary-light: #2a2a3e;
   --color-primary-dark: #0f0f1a;
-  --color-accent: #c9a96e;
-  --color-accent-light: #d4b87a;
-  --color-accent-dark: #b8954f;
-  --color-surface: #1e1e32;
-  --color-surface-light: #2a2a44;
-  --color-surface-lighter: #35355a;
-  --color-text-primary: #f0f0f0;
-  --color-text-secondary: #a0a0b8;
-  --color-text-muted: #6b6b80;
+  --color-accent: #fdc500;
+  --color-accent-light: #ffe066;
+  --color-accent-dark: #d4a500;
+  --color-booking: #87CEEB;
+  --color-booking-hover: #a8d8f0;
+  --color-booking-dark: #5fb3d8;
+  --color-surface: #252538;
+  --color-surface-light: #353550;
+  --color-surface-lighter: #454560;
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #e0e0e0;
+  --color-text-muted: #b0b0b0;
   --color-success: #4ade80;
   --color-error: #f87171;
   --color-warning: #fbbf24;
-  --color-border: #2e2e48;
-  --color-overlay: rgba(10, 10, 20, 0.8);
+  --color-border: #fdc500;
+  --color-overlay: rgba(26, 26, 46, 0.9);
 
   --font-sans: 'Inter', system-ui, sans-serif;
   --font-serif: 'Playfair Display', Georgia, serif;
@@ -45,7 +48,7 @@ html {
 
 body {
   font-family: var(--font-sans);
-  background-color: var(--color-primary);
+  background-color: #1a1a2e;
   color: var(--color-text-primary);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
@@ -55,20 +58,22 @@ body {
 
 /* ===== Scrollbar ===== */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 10px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--color-primary);
+  background: #1a1a2e;
+  border-left: 1px solid rgba(253, 197, 0, 0.15);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--color-accent);
-  border-radius: 4px;
+  background: linear-gradient(180deg, var(--color-accent), var(--color-accent-dark));
+  border-radius: 5px;
+  border: 2px solid #1a1a2e;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-accent-light);
+  background: linear-gradient(180deg, var(--color-accent-light), var(--color-accent));
 }
 
 /* ===== Selection ===== */
@@ -154,8 +159,8 @@ body {
 }
 
 @keyframes pulse-gold {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(201, 169, 110, 0.4); }
-  50% { box-shadow: 0 0 0 10px rgba(201, 169, 110, 0); }
+  0%, 100% { box-shadow: 0 0 0 0 rgba(253, 197, 0, 0.5); }
+  50% { box-shadow: 0 0 0 10px rgba(253, 197, 0, 0); }
 }
 
 @keyframes float {
@@ -267,29 +272,29 @@ body {
 
 /* ===== Glass Effect ===== */
 .glass {
-  background: rgba(30, 30, 50, 0.6);
+  background: rgba(37, 37, 56, 0.6);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(201, 169, 110, 0.1);
+  border: 1px solid rgba(253, 197, 0, 0.2);
 }
 
 .glass-light {
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(53, 53, 80, 0.3);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(253, 197, 0, 0.15);
 }
 
 .glass-dark {
-  background: rgba(15, 15, 26, 0.7);
+  background: rgba(26, 26, 46, 0.8);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(201, 169, 110, 0.08);
+  border: 1px solid rgba(253, 197, 0, 0.15);
 }
 
 /* ===== Gold Gradient Text ===== */
 .text-gradient-gold {
-  background: linear-gradient(135deg, #d4af37, #f5d060, #c9a96e);
+  background: linear-gradient(135deg, #fdc500, #ffe066, #d4a500);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -297,14 +302,14 @@ body {
 
 /* ===== Gold Border Glow ===== */
 .border-glow {
-  border: 1px solid rgba(201, 169, 110, 0.3);
-  box-shadow: 0 0 15px rgba(201, 169, 110, 0.05);
+  border: 1px solid rgba(253, 197, 0, 0.3);
+  box-shadow: 0 0 15px rgba(253, 197, 0, 0.08);
   transition: border-color 0.3s, box-shadow 0.3s;
 }
 
 .border-glow:hover {
-  border-color: rgba(201, 169, 110, 0.6);
-  box-shadow: 0 0 25px rgba(201, 169, 110, 0.1);
+  border-color: rgba(253, 197, 0, 0.6);
+  box-shadow: 0 0 25px rgba(253, 197, 0, 0.15);
 }
 
 /* ===== Container ===== */
@@ -312,6 +317,63 @@ body {
   max-width: 1280px;
   margin: 0 auto;
   padding: 0 1.5rem;
+}
+
+/* Footer spacing is explicit so long contact text cannot collapse columns. */
+.site-footer__inner {
+  padding-top: 5.5rem;
+  padding-bottom: 5.5rem;
+}
+
+.site-footer {
+  background-color: #ffffff !important;
+  background-image: none !important;
+  color: #1a1a2e;
+}
+
+.site-footer__grid {
+  align-items: start;
+}
+
+.site-footer__brand,
+.site-footer__column {
+  min-width: 0;
+}
+
+.site-footer__brand > p {
+  max-width: 22rem;
+}
+
+.site-footer__column h4 {
+  line-height: 1.3;
+  margin-bottom: 1.5rem;
+}
+
+.site-footer__column ul {
+  line-height: 1.8;
+}
+
+.site-footer__contact > ul {
+  width: 100%;
+  max-width: 22rem;
+  padding: 1.5rem;
+}
+
+@media (min-width: 1024px) {
+  .site-footer__grid {
+    column-gap: 4rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .site-footer__inner {
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+  }
+
+  .site-footer__contact > ul {
+    max-width: 26rem;
+  }
 }
 
 /* ===== Section ===== */
@@ -433,6 +495,7 @@ body.no-scroll {
   padding-top: 8rem;
   padding-bottom: 4rem;
   overflow: hidden;
+  border-bottom: 3px solid var(--color-accent);
 }
 
 .page-header-bg {
@@ -446,7 +509,7 @@ body.no-scroll {
 .page-header-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to bottom, rgba(26, 26, 46, 0.8), rgba(26, 26, 46, 0.7), var(--color-primary));
+  background: linear-gradient(to bottom, rgba(26, 26, 46, 0.85), rgba(26, 26, 46, 0.75), #1a1a2e);
 }
 
 /* ===== Text Balance for headings ===== */
@@ -470,10 +533,11 @@ img:not([loading="lazy"]) {
 
 /* ===== Decorative gold line ===== */
 .gold-line {
-  width: 60px;
-  height: 3px;
-  background: linear-gradient(90deg, var(--color-accent-dark), var(--color-accent-light));
-  border-radius: 2px;
+  width: 80px;
+  height: 4px;
+  background: linear-gradient(90deg, var(--color-accent), var(--color-accent-light));
+  border-radius: 3px;
+  box-shadow: 0 2px 8px rgba(253, 197, 0, 0.3);
 }
 
 /* ===== Back to top button ===== */
@@ -482,15 +546,16 @@ img:not([loading="lazy"]) {
   bottom: 2rem;
   right: 2rem;
   z-index: 40;
-  width: 3rem;
-  height: 3rem;
-  border-radius: 0.75rem;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 1rem;
   display: flex;
   align-items: center;
   justify-content: center;
   background: var(--color-accent);
-  color: var(--color-primary-dark);
+  color: var(--color-primary);
   cursor: pointer;
+  box-shadow: 0 4px 20px rgba(253, 197, 0, 0.3);
   transition: all 0.3s ease;
   opacity: 0;
   transform: translateY(1rem);
@@ -505,7 +570,8 @@ img:not([loading="lazy"]) {
 
 .back-to-top:hover {
   background: var(--color-accent-light);
-  box-shadow: 0 8px 25px rgba(201, 169, 110, 0.3);
+  box-shadow: 0 8px 30px rgba(253, 197, 0, 0.4);
+  transform: translateY(-3px);
 }
 
 /* =========================================================
@@ -520,24 +586,27 @@ img:not([loading="lazy"]) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.6rem 1.25rem;
+  padding: 0.75rem 1.75rem;
   white-space: nowrap;
   min-width: max-content;
   width: auto;
-  background: var(--color-accent);
+  background: var(--color-booking);
   color: var(--color-primary-dark);
-  border-radius: 0.5rem;
-  font-weight: 600;
-  font-size: 0.95rem;
+  border-radius: 0.75rem;
+  font-weight: 700;
+  font-size: 1rem;
   line-height: 1.2;
   overflow: visible;
   position: relative;
   z-index: 1;
-  transition: background 0.3s ease;
+  box-shadow: 0 4px 15px rgba(135, 206, 235, 0.3);
+  transition: all 0.3s ease;
 }
 
 .btn-book:hover {
-  background: var(--color-accent-light);
+  background: var(--color-booking-hover);
+  box-shadow: 0 6px 20px rgba(135, 206, 235, 0.4);
+  transform: translateY(-2px);
 }
 
 /* Agar tugma ustidan/ostidan boshqa element (badge, icon) qoplab
@@ -579,15 +648,17 @@ img:not([loading="lazy"]) {
   display: flex;
   flex-direction: column;
   background: var(--color-surface);
-  border-radius: 0.75rem;
+  border-radius: 1rem;
   overflow: hidden;
-  border: 1px solid var(--color-border);
-  transition: border-color 0.3s ease, transform 0.3s ease;
+  border: 2px solid var(--color-accent);
+  box-shadow: 0 4px 20px rgba(253, 197, 0, 0.1);
+  transition: all 0.3s ease;
 }
 
 .room-card:hover {
-  border-color: rgba(201, 169, 110, 0.4);
-  transform: translateY(-4px);
+  border-color: var(--color-accent-light);
+  box-shadow: 0 8px 30px rgba(253, 197, 0, 0.2);
+  transform: translateY(-6px);
 }
 
 .room-card-image {
@@ -651,10 +722,18 @@ img:not([loading="lazy"]) {
 }
 
 .service-card {
-  padding: 1.5rem;
-  border-radius: 0.75rem;
+  padding: 2rem 1.5rem;
+  border-radius: 1rem;
   background: var(--color-surface);
-  border: 1px solid var(--color-border);
+  border: 2px solid var(--color-accent);
+  box-shadow: 0 3px 15px rgba(253, 197, 0, 0.08);
+  transition: all 0.3s ease;
+}
+
+.service-card:hover {
+  border-color: var(--color-accent-light);
+  box-shadow: 0 6px 25px rgba(253, 197, 0, 0.15);
+  transform: translateY(-3px);
 }
 
 @media (max-width: 768px) {
@@ -686,9 +765,48 @@ img:not([loading="lazy"]) {
   }
 
   .btn-book {
-    padding: 0.5rem 0.9rem;
-    font-size: 0.85rem;
+    padding: 0.65rem 1.2rem;
+    font-size: 0.9rem;
   }
+}
+
+/* ===== Additional Booking Styles ===== */
+.booking-section {
+  background: linear-gradient(135deg, var(--color-booking) 0%, var(--color-booking-dark) 100%);
+  border-radius: 1rem;
+  padding: 2rem;
+  box-shadow: 0 8px 30px rgba(135, 206, 235, 0.25);
+}
+
+.booking-input {
+  background: rgba(255, 255, 255, 0.95);
+  border: 2px solid var(--color-accent);
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  color: var(--color-primary);
+  transition: all 0.3s ease;
+}
+
+.booking-input:focus {
+  border-color: var(--color-accent-light);
+  box-shadow: 0 0 0 3px rgba(253, 197, 0, 0.1);
+  background: rgba(255, 255, 255, 1);
+}
+
+.booking-btn {
+  background: var(--color-accent);
+  color: var(--color-primary);
+  font-weight: 700;
+  padding: 0.875rem 2rem;
+  border-radius: 0.75rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(253, 197, 0, 0.3);
+}
+
+.booking-btn:hover {
+  background: var(--color-accent-light);
+  box-shadow: 0 6px 25px rgba(253, 197, 0, 0.4);
+  transform: translateY(-2px);
 }
 
 /* ---- Fix 7: Mobil breakpointlarda umumiy xavfsizlik ---- */
@@ -700,4 +818,348 @@ img:not([loading="lazy"]) {
   .container-custom {
     padding: 0 1rem;
   }
+}
+
+/* =========================================================
+   ===== HEADER / FOOTER FIX PATCH (2026-09-06) =====
+   Header va footer strukturasi buzilishining asosiy sababi:
+   ota-flex konteynerlarda "gap", "wrap", "z-index" va
+   "min-height" belgilanmagani uchun elementlar torlik yoki
+   sticky holatida bir-birining ustiga chiqib qolgan.
+   Quyidagi klasslar mavjud .navbar/.btn-book bilan birga
+   ishlaydi va JSX'da header/footer wrapper'larga qo'llanadi:
+   masalan <header className="site-header">, 
+   <footer className="site-footer">.
+   ========================================================= */
+
+/* ---- Header wrapper (sticky, glass fon, buzilmas balandlik) ---- */
+.site-header {
+  position: sticky;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  width: 100%;
+  min-height: 5rem;
+  display: flex;
+  align-items: center;
+  background: rgba(26, 26, 46, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(253, 197, 0, 0.2);
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.site-header.scrolled {
+  background: rgba(26, 26, 46, 0.97);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+}
+
+.site-header .container-custom {
+  width: 100%;
+}
+
+/* Logotip torayib yoki matn bilan qo'shilib ketmasin */
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-shrink: 0;
+  min-width: 0;
+}
+
+.navbar-logo img,
+.navbar-logo svg {
+  flex-shrink: 0;
+  height: 2.25rem;
+  width: auto;
+}
+
+.navbar-logo span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Desktop nav-link ro'yxati: torayganda siqilib ketmasin, scroll bo'lsin */
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  min-width: 0;
+}
+
+.navbar-links::-webkit-scrollbar {
+  display: none;
+}
+
+.navbar-links a {
+  white-space: nowrap;
+  padding: 0.5rem 0;
+  position: relative;
+  color: var(--color-text-secondary);
+  font-weight: 500;
+}
+
+.navbar-links a:hover,
+.navbar-links a.active {
+  color: var(--color-accent);
+}
+
+.navbar-links a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 0;
+  height: 2px;
+  background: var(--color-accent);
+  transition: width 0.3s ease;
+}
+
+.navbar-links a:hover::after,
+.navbar-links a.active::after {
+  width: 100%;
+}
+
+@media (max-width: 1024px) {
+  .navbar-links {
+    display: none;
+  }
+}
+
+/* Mobil menyu tugmasi (hamburger) - navbar-actions bilan bir qatorda */
+.navbar-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.5rem;
+  background: var(--color-surface);
+  border: 1px solid rgba(253, 197, 0, 0.3);
+  color: var(--color-accent);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+@media (max-width: 1024px) {
+  .navbar-toggle {
+    display: inline-flex;
+  }
+}
+
+/* Mobil menyu paneli (ochilganda navbar tagidan chiqadi, boshqa kontentni bosmaydi) */
+.mobile-menu {
+  position: fixed;
+  top: 5rem;
+  left: 0;
+  right: 0;
+  z-index: 49;
+  max-height: calc(100vh - 5rem);
+  overflow-y: auto;
+  background: rgba(26, 26, 46, 0.98);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(253, 197, 0, 0.2);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  transform: translateY(-10px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.mobile-menu.open {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.mobile-menu a {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid rgba(253, 197, 0, 0.1);
+  color: var(--color-text-secondary);
+}
+
+.mobile-menu a:last-child {
+  border-bottom: none;
+}
+
+/* ---- Footer wrapper ---- */
+.site-footer {
+  position: relative;
+  width: 100%;
+  background: var(--color-primary-dark);
+  border-top: 3px solid var(--color-accent);
+  padding: 4rem 0 0;
+  overflow: hidden;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr repeat(3, 1fr);
+  gap: 2.5rem;
+  padding-bottom: 3rem;
+}
+
+@media (max-width: 1024px) {
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.footer-col h4 {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  margin-bottom: 0.25rem;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.footer-links a {
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+  width: fit-content;
+}
+
+.footer-links a:hover {
+  color: var(--color-accent-light);
+}
+
+.footer-contact {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.footer-contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+}
+
+.footer-contact-item svg {
+  flex-shrink: 0;
+  color: var(--color-accent);
+  margin-top: 0.15rem;
+}
+
+/* Ijtimoiy tarmoq ikonkalari qatori - siqilib/ustma-ust tushmasligi uchun */
+.footer-social {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: 0.5rem;
+}
+
+.footer-social a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex-shrink: 0;
+  border-radius: 0.6rem;
+  background: var(--color-surface);
+  border: 1px solid rgba(253, 197, 0, 0.25);
+  color: var(--color-accent);
+  transition: all 0.3s ease;
+}
+
+.footer-social a:hover {
+  background: var(--color-accent);
+  color: var(--color-primary-dark);
+  transform: translateY(-3px);
+}
+
+/* Pastki qator: mualliflik huquqi + qo'shimcha linklar */
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 1.5rem 0;
+  border-top: 1px solid rgba(253, 197, 0, 0.15);
+}
+
+.footer-bottom p {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+.footer-bottom-links {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.footer-bottom-links a {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+.footer-bottom-links a:hover {
+  color: var(--color-accent);
+}
+
+@media (max-width: 640px) {
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+  }
+}
+
+/* Footer logotip - header bilan bir xil xavfsizlik qoidalari */
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.5rem;
+}
+
+.footer-logo img,
+.footer-logo svg {
+  height: 2.25rem;
+  width: auto;
+  flex-shrink: 0;
+}
+
+.footer-description {
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+  max-width: 320px;
+  line-height: 1.7;
 }

@@ -2,6 +2,16 @@ import { createContext, useState, useEffect } from 'react';
 
 export const AuthContext = createContext(null);
 
+const readUsers = () => {
+  try {
+    const parsed = JSON.parse(localStorage.getItem('hotel_users') || '[]');
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    localStorage.removeItem('hotel_users');
+    return [];
+  }
+};
+
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -23,7 +33,7 @@ export const AuthProvider = ({ children }) => {
     return new Promise((resolve, reject) => {
       setTimeout(() => {
         // Saqlangan foydalanuvchilarni tekshirish
-        const users = JSON.parse(localStorage.getItem('hotel_users') || '[]');
+        const users = readUsers();
         const foundUser = users.find(u => u.email === email && u.password === password);
 
         if (foundUser) {
@@ -42,7 +52,7 @@ export const AuthProvider = ({ children }) => {
   const register = (userData) => {
     return new Promise((resolve, reject) => {
       setTimeout(() => {
-        const users = JSON.parse(localStorage.getItem('hotel_users') || '[]');
+        const users = readUsers();
 
         // Email mavjudligini tekshirish
         if (users.find(u => u.email === userData.email)) {
@@ -86,7 +96,7 @@ export const AuthProvider = ({ children }) => {
         localStorage.setItem('hotel_user', JSON.stringify(updatedUser));
 
         // Umumiy foydalanuvchilar ro'yxatini ham yangilash
-        const users = JSON.parse(localStorage.getItem('hotel_users') || '[]');
+        const users = readUsers();
         const idx = users.findIndex(u => u.id === user.id);
         if (idx !== -1) {
           users[idx] = { ...users[idx], ...updates };

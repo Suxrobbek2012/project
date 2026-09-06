@@ -28,19 +28,20 @@ const BookingSearch = () => {
   const roomLabel   = (n) => T.search.roomN[lang]?.(n)  ?? `${n} xona`;
 
   return (
-    <section className="relative -mt-20 z-20 container-custom">
-      <form
-        onSubmit={handleSearch}
-        className="glass rounded-2xl p-6 md:p-8"
-        aria-label={t(T.search.search)}
-      >
+    <section className="relative pt-24 pb-8" style={{ backgroundColor: '#1a1a2e' }}>
+      <div className="container-custom">
+        <form
+          onSubmit={handleSearch}
+          className="bg-white shadow-2xl rounded-2xl p-6 md:p-8 border-2 border-accent"
+          aria-label={t(T.search.search)}
+        >
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 lg:gap-5 items-end">
 
           {/* Check-in */}
           <div>
-            <label className="flex items-center gap-2 text-sm font-medium text-text-secondary mb-2">
+            <label className="flex items-center gap-2 text-sm font-semibold text-gray-800 mb-2">
               <FaCalendarAlt className="text-accent text-xs flex-shrink-0" />
-              {t(T.search.checkIn)}
+              <span className="text-gray-800">{t(T.search.checkIn)}</span>
             </label>
             <input
               type="date" value={checkIn} min={getToday()}
@@ -52,53 +53,53 @@ const BookingSearch = () => {
                   setCheckOut(d.toISOString().split('T')[0]);
                 }
               }}
-              className="w-full bg-surface border border-border rounded-xl px-4 py-3 text-text-primary transition-all focus:border-accent focus:ring-1 focus:ring-accent/30"
+              className="w-full bg-white border-2 border-gray-300 rounded-xl px-4 py-3 text-gray-900 font-medium transition-all focus:border-accent focus:ring-2 focus:ring-accent/40"
             />
           </div>
 
           {/* Check-out */}
           <div>
-            <label className="flex items-center gap-2 text-sm font-medium text-text-secondary mb-2">
+            <label className="flex items-center gap-2 text-sm font-semibold text-gray-800 mb-2">
               <FaCalendarAlt className="text-accent text-xs flex-shrink-0" />
-              {t(T.search.checkOut)}
+              <span className="text-gray-800">{t(T.search.checkOut)}</span>
             </label>
             <input
               type="date" value={checkOut} min={getMinCheckoutDate(checkIn)}
               onChange={(e) => setCheckOut(e.target.value)}
-              className="w-full bg-surface border border-border rounded-xl px-4 py-3 text-text-primary transition-all focus:border-accent focus:ring-1 focus:ring-accent/30"
+              className="w-full bg-white border-2 border-gray-300 rounded-xl px-4 py-3 text-gray-900 font-medium transition-all focus:border-accent focus:ring-2 focus:ring-accent/40"
             />
           </div>
 
           {/* Guests */}
           <div>
-            <label className="flex items-center gap-2 text-sm font-medium text-text-secondary mb-2">
+            <label className="flex items-center gap-2 text-sm font-semibold text-gray-800 mb-2">
               <FaUsers className="text-accent text-xs flex-shrink-0" />
-              {t(T.search.guests)}
+              <span className="text-gray-800">{t(T.search.guests)}</span>
             </label>
             <select
               value={guests}
               onChange={(e) => setGuestsLocal(parseInt(e.target.value))}
-              className="w-full bg-surface border border-border rounded-xl px-4 py-3 text-text-primary transition-all focus:border-accent focus:ring-1 focus:ring-accent/30 cursor-pointer"
+              className="w-full bg-white border-2 border-gray-300 rounded-xl px-4 py-3 text-gray-900 font-medium transition-all focus:border-accent focus:ring-2 focus:ring-accent/40 cursor-pointer"
             >
               {[1,2,3,4,5,6].map(n => (
-                <option key={n} value={n}>{guestLabel(n)}</option>
+                <option key={n} value={n} className="text-gray-900 bg-white">{guestLabel(n)}</option>
               ))}
             </select>
           </div>
 
           {/* Rooms */}
           <div>
-            <label className="flex items-center gap-2 text-sm font-medium text-text-secondary mb-2">
+            <label className="flex items-center gap-2 text-sm font-semibold text-gray-800 mb-2">
               <FaDoorOpen className="text-accent text-xs flex-shrink-0" />
-              {t(T.search.rooms)}
+              <span className="text-gray-800">{t(T.search.rooms)}</span>
             </label>
             <select
               value={roomsCount}
               onChange={(e) => setRoomsCount(parseInt(e.target.value))}
-              className="w-full bg-surface border border-border rounded-xl px-4 py-3 text-text-primary transition-all focus:border-accent focus:ring-1 focus:ring-accent/30 cursor-pointer"
+              className="w-full bg-white border-2 border-gray-300 rounded-xl px-4 py-3 text-gray-900 font-medium transition-all focus:border-accent focus:ring-2 focus:ring-accent/40 cursor-pointer"
             >
               {[1,2,3,4,5].map(n => (
-                <option key={n} value={n}>{roomLabel(n)}</option>
+                <option key={n} value={n} className="text-gray-900 bg-white">{roomLabel(n)}</option>
               ))}
             </select>
           </div>
@@ -109,6 +110,7 @@ const BookingSearch = () => {
           </Button>
         </div>
       </form>
+      </div>
     </section>
   );
 };

@@ -16,7 +16,7 @@ const AboutHotel = () => {
           <div className="relative animate-fade-in-left">
             <div className="relative rounded-2xl overflow-hidden">
               <img
-                src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&auto=format&fit=crop"
+                src="/img/aboutus.jpg"
                 alt="South Hotel Tashkent"
                 className="w-full h-[500px] object-cover"
               />
@@ -25,7 +25,7 @@ const AboutHotel = () => {
             <div className="absolute -bottom-6 -right-6 md:right-6 glass rounded-xl p-5 animate-float">
               <div className="flex items-center gap-4">
                 <div className="w-14 h-14 rounded-xl bg-accent/20 flex items-center justify-center">
-                  <span className="text-2xl font-bold text-accent">15</span>
+                  <span className="text-2xl font-bold text-accent">7</span>
                 </div>
                 <div>
                   <p className="text-text-primary font-semibold">{t(T.aboutSection.years)}</p>
@@ -39,9 +39,8 @@ const AboutHotel = () => {
           <div className="animate-fade-in-right">
             <p className="text-accent text-sm font-medium tracking-wider uppercase mb-2">{t(T.aboutSection.tag)}</p>
             <h2 className="section-title text-text-primary mb-4">
-              {t(T.aboutSection.title1)}{' '}
-              <span className="text-gradient-gold">{t(T.aboutSection.title2)}</span>{' '}
-              {t(T.aboutSection.title3)}
+              <span className="text-gradient-gold">{t(T.aboutSection.title1)}</span>{' '}
+              {t(T.aboutSection.title2)}
             </h2>
             <p className="text-text-secondary mb-6 leading-relaxed">{t(T.aboutSection.p1)}</p>
             <p className="text-text-secondary mb-8 leading-relaxed">{t(T.aboutSection.p2)}</p>

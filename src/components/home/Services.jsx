@@ -1,10 +1,16 @@
-import { FaWifi, FaParking, FaSpa, FaSwimmingPool, FaUtensils, FaDumbbell, FaShuttleVan, FaConciergeBell } from 'react-icons/fa';
+import { 
+  FaWifi, FaParking, FaUtensils, FaDumbbell, FaCar, FaConciergeBell, 
+  FaCoffee, FaLanguage, FaShieldAlt, FaTshirt, FaUsers, FaBuilding 
+} from 'react-icons/fa';
 import { services } from '../../data/services';
 import useScrollReveal from '../../hooks/useScrollReveal';
 import { useLang } from '../../hooks/useLang';
 import { translations as T } from '../../i18n/translations';
 
-const iconMap = { FaWifi, FaParking, FaSpa, FaSwimmingPool, FaUtensils, FaDumbbell, FaShuttleVan, FaConciergeBell };
+const iconMap = { 
+  FaWifi, FaParking, FaUtensils, FaDumbbell, FaCar, FaConciergeBell,
+  FaCoffee, FaLanguage, FaShieldAlt, FaTshirt, FaUsers, FaBuilding
+};
 
 const Services = () => {
   const { t, lang } = useLang();

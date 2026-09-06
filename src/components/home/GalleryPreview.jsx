@@ -2,14 +2,15 @@ import { Link } from 'react-router-dom';
 import { FaArrowRight, FaImages } from 'react-icons/fa';
 import { useLang } from '../../hooks/useLang';
 import { translations as T } from '../../i18n/translations';
+import { galleryImages as hotelGalleryImages } from '../../data/gallery';
 
-const galleryImages = [
-  { url: 'https://images.unsplash.com/photo-1564501049412-61c2a3083791?w=600&auto=format&fit=crop', alt: 'Lobby',       span: 'col-span-2 row-span-2' },
-  { url: 'https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=400&auto=format&fit=crop',    alt: 'Restaurant', span: ''           },
-  { url: 'https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=400&auto=format&fit=crop', alt: 'Pool',       span: ''           },
-  { url: 'https://images.unsplash.com/photo-1540541338287-41700207dee6?w=400&auto=format&fit=crop', alt: 'Spa',        span: 'col-span-2' },
-  { url: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=400&auto=format&fit=crop', alt: 'Exterior',   span: ''           },
-  { url: 'https://images.unsplash.com/photo-1578683010236-d716f9a3f461?w=400&auto=format&fit=crop', alt: 'Suite',      span: ''           },
+const galleryPreview = [
+  { image: hotelGalleryImages.find((item) => item.id === 31), span: 'col-span-2 row-span-2' },
+  { image: hotelGalleryImages.find((item) => item.id === 17), span: '' },
+  { image: hotelGalleryImages.find((item) => item.id === 25), span: '' },
+  { image: hotelGalleryImages.find((item) => item.id === 35), span: 'col-span-2' },
+  { image: hotelGalleryImages.find((item) => item.id === 26), span: '' },
+  { image: hotelGalleryImages.find((item) => item.id === 4), span: '' },
 ];
 
 const GalleryPreview = () => {
@@ -34,16 +35,24 @@ const GalleryPreview = () => {
         </div>
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 auto-rows-[200px]">
-          {galleryImages.map((img, i) => (
+          {galleryPreview.map(({ image, span }, i) => (
             <div
-              key={i}
-              className={`group relative rounded-2xl overflow-hidden cursor-pointer ${img.span} animate-fade-in`}
+              key={image.id}
+              className={`group relative rounded-2xl overflow-hidden cursor-pointer ${span} animate-fade-in`}
               style={{ animationDelay: `${i * 0.1}s` }}
             >
-              <img src={img.url} alt={img.alt} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+              <img
+                src={image.url}
+                alt={image.alt}
+                className="block w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                onError={(event) => {
+                  event.currentTarget.onerror = null;
+                  event.currentTarget.src = '/img/hero.jpg';
+                }}
+              />
               <div className="absolute inset-0 bg-primary/0 group-hover:bg-primary/40 transition-all duration-500 flex items-center justify-center">
                 <p className="text-white font-medium opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0 transition-all duration-300">
-                  {img.alt}
+                  {image.alt}
                 </p>
               </div>
             </div>

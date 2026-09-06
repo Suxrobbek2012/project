@@ -24,8 +24,8 @@ const Gallery = () => {
       {/* Header */}
       <section className="relative pt-32 pb-16 overflow-hidden">
         <div className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: 'url(https://images.unsplash.com/photo-1564501049412-61c2a3083791?w=1920&auto=format&fit=crop)' }} />
-        <div className="absolute inset-0 bg-gradient-to-b from-primary/80 via-primary/70 to-primary" />
+          style={{ backgroundImage: 'url(/img/hero.jpg)' }} />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/60 to-black/80" />
         <div className="relative container-custom text-center z-10">
           <p className="text-accent text-sm font-medium tracking-wider uppercase mb-3 animate-fade-in-down">{t(T.galleryPage.tag)}</p>
           <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl font-bold text-text-primary mb-4 animate-fade-in-up">
@@ -59,46 +59,61 @@ const Gallery = () => {
           </div>
 
           {/* Grid */}
-          <div className="columns-1 sm:columns-2 lg:columns-3 xl:columns-4 gap-4 space-y-4">
-            {filteredImages.map((image, i) => (
-              <div
-                key={image.id}
-                className="group relative rounded-2xl overflow-hidden cursor-pointer break-inside-avoid animate-fade-in"
-                style={{ animationDelay: `${i*0.04}s` }}
-                onClick={() => openLightbox(image, i)}
-              >
-                <img src={image.url} alt={image.alt} className="w-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy" />
-                <div className="absolute inset-0 bg-primary/0 group-hover:bg-primary/50 transition-all duration-500 flex items-center justify-center">
-                  <div className="opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0 transition-all duration-300 text-center px-4">
-                    <p className="text-white font-medium text-base">{image.alt}</p>
-                    <p className="text-accent text-sm mt-1">{t(T.galleryPage.zoom)}</p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            {filteredImages.length === 0 ? (
+              <div className="col-span-full text-center py-20">
+                <p className="text-text-secondary text-lg">Rasmlar topilmadi</p>
+                <p className="text-text-muted text-sm mt-2">Boshqa kategoriyani tanlang</p>
+              </div>
+            ) : (
+              filteredImages.map((image, i) => (
+                <div
+                  key={image.id}
+                  className="group relative rounded-2xl overflow-hidden cursor-pointer animate-fade-in border-2 border-accent/30 hover:border-accent transition-all duration-300 hover:shadow-xl hover:shadow-accent/20 aspect-[4/3]"
+                  style={{ animationDelay: `${i*0.05}s` }}
+                  onClick={() => openLightbox(image, i)}
+                >
+                  <img 
+                    src={image.url} 
+                    alt={image.alt} 
+                    className="block w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" 
+                    onError={(event) => {
+                      event.currentTarget.onerror = null;
+                      event.currentTarget.src = '/img/hero.jpg';
+                    }}
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500 flex items-end justify-center p-4">
+                    <div className="translate-y-4 group-hover:translate-y-0 transition-all duration-300 text-center">
+                      <p className="text-white font-bold text-base mb-1">{image.alt}</p>
+                      <p className="text-accent text-sm font-semibold">{t(T.galleryPage.zoom)}</p>
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
+              ))
+            )}
           </div>
         </div>
       </section>
 
       {/* Lightbox */}
       {selectedImage && (
-        <div className="fixed inset-0 z-50 bg-primary/95 flex items-center justify-center animate-fade-in" onClick={closeLightbox}>
+        <div className="fixed inset-0 z-50 bg-black/95 flex items-center justify-center animate-fade-in" onClick={closeLightbox}>
           <button onClick={closeLightbox}
-            className="absolute top-6 right-6 w-12 h-12 rounded-full glass flex items-center justify-center text-white hover:text-accent transition-colors z-10 cursor-pointer">
+            className="absolute top-6 right-6 w-12 h-12 rounded-full bg-accent/20 backdrop-blur-md border-2 border-accent flex items-center justify-center text-white hover:text-accent hover:bg-accent/30 transition-colors z-10 cursor-pointer">
             <FaTimes className="text-xl" />
           </button>
           <button onClick={(e) => { e.stopPropagation(); goPrev(); }}
-            className="absolute left-4 md:left-8 w-12 h-12 rounded-full glass flex items-center justify-center text-white hover:text-accent transition-colors z-10 cursor-pointer">
+            className="absolute left-4 md:left-8 w-12 h-12 rounded-full bg-accent/20 backdrop-blur-md border-2 border-accent flex items-center justify-center text-white hover:text-accent hover:bg-accent/30 transition-colors z-10 cursor-pointer">
             <FaChevronLeft />
           </button>
           <div className="max-w-5xl max-h-[85vh] mx-4" onClick={e => e.stopPropagation()}>
             <img src={selectedImage.url} alt={selectedImage.alt}
-              className="max-w-full max-h-[85vh] object-contain rounded-xl animate-scale-in" />
-            <p className="text-center text-text-secondary mt-4">{selectedImage.alt}</p>
-            <p className="text-center text-text-muted text-sm mt-1">{lightboxIndex+1} / {filteredImages.length}</p>
+              className="max-w-full max-h-[85vh] object-contain rounded-xl animate-scale-in border-2 border-accent/50" />
+            <p className="text-center text-white font-semibold mt-4 text-lg">{selectedImage.alt}</p>
+            <p className="text-center text-accent text-sm mt-1 font-medium">{lightboxIndex+1} / {filteredImages.length}</p>
           </div>
           <button onClick={(e) => { e.stopPropagation(); goNext(); }}
-            className="absolute right-4 md:right-8 w-12 h-12 rounded-full glass flex items-center justify-center text-white hover:text-accent transition-colors z-10 cursor-pointer">
+            className="absolute right-4 md:right-8 w-12 h-12 rounded-full bg-accent/20 backdrop-blur-md border-2 border-accent flex items-center justify-center text-white hover:text-accent hover:bg-accent/30 transition-colors z-10 cursor-pointer">
             <FaChevronRight />
           </button>
         </div>

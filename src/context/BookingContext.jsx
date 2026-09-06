@@ -1,6 +1,6 @@
-import { createContext, useState, useCallback } from 'react';
+import { createContext, useState, useCallback, useContext, useEffect } from 'react';
 import { getToday, getTomorrow, getDaysBetween } from '../utils/dateUtils';
-import { calculateTotal } from '../utils/formatPrice';
+import { AuthContext } from './AuthContext';
 
 export const BookingContext = createContext(null);
 
@@ -14,14 +14,23 @@ const initialBookingState = {
 };
 
 export const BookingProvider = ({ children }) => {
+  const { user } = useContext(AuthContext);
   const [booking, setBooking] = useState(initialBookingState);
-  const [bookings, setBookings] = useState(() => {
+  const [bookings, setBookings] = useState([]);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
     try {
-      return JSON.parse(localStorage.getItem('hotel_bookings') || '[]');
+      const saved = localStorage.getItem('hotel_bookings');
+      if (!saved) return;
+      const parsed = JSON.parse(saved);
+      if (Array.isArray(parsed)) setBookings(parsed);
+      else localStorage.removeItem('hotel_bookings');
     } catch {
-      return [];
+      localStorage.removeItem('hotel_bookings');
     }
-  });
+  }, []);
 
   const setRoom = useCallback((room) => {
     setBooking(prev => ({ ...prev, room }));
@@ -46,45 +55,82 @@ export const BookingProvider = ({ children }) => {
   const getTotalPrice = useCallback(() => {
     if (!booking.room) return 0;
     const nights = getNights();
-    const totalGuests = booking.adults + booking.children;
-    return calculateTotal(booking.room.price, nights, totalGuests);
-  }, [booking.room, booking.adults, booking.children, getNights]);
+    return booking.room.price * nights;
+  }, [booking.room, getNights]);
 
-  const confirmBooking = useCallback((userId, paymentData) => {
-    return new Promise((resolve) => {
-      setTimeout(() => {
-        const newBooking = {
-          id: `BK-${Date.now()}`,
-          userId,
-          roomId: booking.room.id,
-          roomName: booking.room.name,
-          roomImage: booking.room.images[0],
-          checkIn: booking.checkIn,
-          checkOut: booking.checkOut,
-          adults: booking.adults,
-          children: booking.children,
-          nights: getNights(),
-          totalPrice: getTotalPrice(),
-          specialRequests: booking.specialRequests,
-          status: 'confirmed',
-          createdAt: new Date().toISOString(),
-          paymentMethod: paymentData ? `**** ${paymentData.cardNumber.slice(-4)}` : 'N/A',
-        };
+  const confirmBooking = useCallback(async (paymentData = {}, userId) => {
+    if (!booking.room) {
+      throw new Error('Xona tanlanmagan');
+    }
 
-        const updatedBookings = [...bookings, newBooking];
-        setBookings(updatedBookings);
-        localStorage.setItem('hotel_bookings', JSON.stringify(updatedBookings));
+    setLoading(true);
+    setError(null);
 
-        // Bron tugagandan keyin holatni tiklash
-        setBooking(initialBookingState);
+    try {
+      // Bron ma'lumotlarini tayyorlaymiz
+      const bookingId = `BK-${Date.now()}`;
+      const nights = getNights();
+      const totalPrice = getTotalPrice();
 
-        resolve(newBooking);
-      }, 1000);
-    });
-  }, [booking, bookings, getNights, getTotalPrice]);
+      const guestName = user?.name || 'Mehmon';
+      const phone = user?.phone || '+998 95 510 00 05';
+      const newBooking = {
+        id: bookingId,
+        bookingId,
+        roomName: booking.room.name || booking.room.title?.uz,
+        checkIn: booking.checkIn,
+        checkOut: booking.checkOut,
+        adults: booking.adults,
+        children: booking.children,
+        nights,
+        totalPrice,
+        phone,
+        guestName,
+        email: user?.email || '',
+        userId: userId || user?.id || null,
+        specialRequests: booking.specialRequests,
+        status: 'pending',
+        paymentStatus: 'pending',
+        paymentMethod: paymentData?.method || 'cash',
+        createdAt: new Date().toISOString(),
+      };
 
-  const getUserBookings = useCallback((userId) => {
-    return bookings.filter(b => b.userId === userId);
+      const saved = localStorage.getItem('hotel_bookings');
+      let storedBookings = [];
+      try {
+        const parsed = saved ? JSON.parse(saved) : [];
+        storedBookings = Array.isArray(parsed) ? parsed : [];
+      } catch {
+        localStorage.removeItem('hotel_bookings');
+      }
+      const allBookings = [...storedBookings, newBooking];
+      setBookings(allBookings);
+      localStorage.setItem('hotel_bookings', JSON.stringify(allBookings));
+
+      setBooking(initialBookingState);
+      return newBooking;
+    } catch (err) {
+      console.error('Bron xatosi:', err);
+      setError(err.message);
+      throw err;
+    } finally {
+      setLoading(false);
+    }
+  }, [booking, user, getNights, getTotalPrice]);
+
+  const loadMyBookings = useCallback(() => {
+    try {
+      const saved = localStorage.getItem('hotel_bookings');
+      if (saved) {
+        setBookings(JSON.parse(saved));
+      }
+    } catch (err) {
+      console.error('Bronlarni yuklashda xatolik:', err);
+    }
+  }, []);
+
+  const getUserBookings = useCallback(() => {
+    return bookings;
   }, [bookings]);
 
   const cancelBooking = useCallback((bookingId) => {
@@ -97,11 +143,14 @@ export const BookingProvider = ({ children }) => {
 
   const resetBooking = useCallback(() => {
     setBooking(initialBookingState);
+    setError(null);
   }, []);
 
   const value = {
     booking,
     bookings,
+    loading,
+    error,
     setRoom,
     setDates,
     setGuests,
@@ -112,6 +161,7 @@ export const BookingProvider = ({ children }) => {
     getUserBookings,
     cancelBooking,
     resetBooking,
+    loadMyBookings,
   };
 
   return (

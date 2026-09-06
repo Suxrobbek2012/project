@@ -21,7 +21,13 @@ const Contact = () => {
 
   const contactItems = [
     { icon: FaMapMarkerAlt, title: t(T.contactPage.address),   value: t(T.contactPage.addressVal), href: null },
-    { icon: FaPhone,        title: t(T.contactPage.phone),     value: '+998 95 510 00 05',           href: 'tel:+998955100005' },
+    { 
+      icon: FaPhone, 
+      title: t(T.contactPage.phone), 
+      value: [t(T.contactPage.phone1), t(T.contactPage.phone2)], 
+      href: null,
+      isMultiple: true
+    },
     { icon: FaEnvelope,     title: t(T.contactPage.email),     value: 'southhotel01@gmail.com',      href: 'mailto:southhotel01@gmail.com' },
     { icon: FaClock,        title: t(T.contactPage.workHours), value: t(T.contactPage.workHoursVal), href: null },
   ];
@@ -65,7 +71,15 @@ const Contact = () => {
                     </div>
                     <div className="min-w-0">
                       <p className="text-text-muted text-sm mb-0.5">{item.title}</p>
-                      {item.href ? (
+                      {item.isMultiple ? (
+                        <div className="flex flex-col gap-1">
+                          {item.value.map((phone, idx) => (
+                            <a key={idx} href={`tel:${phone.replace(/\s/g, '')}`} className="text-text-primary font-medium hover:text-accent transition-colors">
+                              {phone}
+                            </a>
+                          ))}
+                        </div>
+                      ) : item.href ? (
                         <a href={item.href} className="text-text-primary font-medium hover:text-accent transition-colors break-all">
                           {item.value}
                         </a>
@@ -143,14 +157,24 @@ const Contact = () => {
       {/* Map */}
       <section className="pb-16">
         <div className="container-custom">
-          <div className="rounded-2xl overflow-hidden border border-border h-[400px]">
+          <div className="relative rounded-2xl overflow-hidden border-2 border-accent shadow-xl h-[500px] group">
             <iframe
               title={t(T.contactPage.mapTitle)}
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2996.254462740463!2d69.27916!3d41.31159!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38ae8b0cc379e9c3%3A0xa5a9323b4aa5cb98!2sTashkent%2C%20Uzbekistan!5e0!3m2!1sen!2s!4v1704067200000!5m2!1sen!2s"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2996.6157771848556!2d69.22550087678424!3d41.25783007133197!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38aef57486495555%3A0x9bf7b9683a316fa1!2sSouth%20Hotel!5e0!3m2!1sen!2s!4v1704067200000!5m2!1sen!2s"
               width="100%" height="100%"
-              style={{ border: 0, filter: 'invert(90%) hue-rotate(180deg) brightness(0.95) contrast(0.9)' }}
+              style={{ border: 0 }}
               allowFullScreen="" loading="lazy" referrerPolicy="no-referrer-when-downgrade"
             />
+            {/* Fullscreen Button */}
+            <a
+              href="https://www.google.com/maps/place/South+Hotel/@41.2578305,69.227718,17z/data=!3m1!4b1!4m9!3m8!1s0x38aef57486495555:0x9bf7b9683a316fa1!5m2!4m1!1i2!8m2!3d41.2578305!4d69.227718!16s%2Fg%2F11jvljtdnj?hl=en&entry=ttu"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="absolute top-4 right-4 z-10 px-5 py-3 bg-accent text-primary-dark font-semibold rounded-xl shadow-lg hover:bg-accent-light hover:shadow-xl transition-all duration-300 flex items-center gap-2 opacity-90 hover:opacity-100"
+            >
+              <FaMapMarkerAlt className="text-lg" />
+              <span>Kartani ochish</span>
+            </a>
           </div>
         </div>
       </section>

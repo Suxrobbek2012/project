@@ -1,0 +1,142 @@
+[
+  {
+    "title": { "uz": "Qabul xizmati", "ru": "Служба приема", "en": "Reception service" },
+    "description": {
+      "uz": "Professional qabul xizmati — mehmonlarni kutib olish va ro'yxatga olish 24/7.",
+      "ru": "Профессиональная служба приема — встреча и регистрация гостей 24/7.",
+      "en": "Professional reception service — guest welcome and check-in 24/7."
+    },
+    "icon": "FaConciergeBell",
+    "gradient": "from-amber-500/20 to-yellow-500/20"
+  },
+  {
+    "title": { "uz": "Restoran", "ru": "Ресторан", "en": "Restaurant" },
+    "description": {
+      "uz": "Milliy va xalqaro taomlar bilan ajoyib restoran — nonushta, tushlik va kechki ovqat.",
+      "ru": "Превосходный ресторан с национальными и международными блюдами — завтрак, обед и ужин.",
+      "en": "Excellent restaurant with national and international dishes — breakfast, lunch and dinner."
+    },
+    "icon": "FaUtensils",
+    "gradient": "from-orange-500/20 to-amber-500/20"
+  },
+  {
+    "title": { "uz": "Xona xizmati", "ru": "Обслуживание номеров", "en": "Room service" },
+    "description": {
+      "uz": "24 soatlik xona xizmati — taom va ichimliklar xonangizga yetkaziladi.",
+      "ru": "Круглосуточное обслуживание номеров — еда и напитки с доставкой в номер.",
+      "en": "24-hour room service — food and drinks delivered to your room."
+    },
+    "icon": "FaConciergeBell",
+    "gradient": "from-purple-500/20 to-pink-500/20"
+  },
+  {
+    "title": { "uz": "Kofe breyk", "ru": "Кофе-брейк", "en": "Coffee break" },
+    "description": {
+      "uz": "Uchrashuvlar va tadbirlar uchun professional kofe breyk xizmati.",
+      "ru": "Профессиональный сервис кофе-брейка для встреч и мероприятий.",
+      "en": "Professional coffee break service for meetings and events."
+    },
+    "icon": "FaCoffee",
+    "gradient": "from-brown-500/20 to-amber-500/20"
+  },
+  {
+    "title": { "uz": "Tarjimon", "ru": "Переводчик", "en": "Travel Translator" },
+    "description": {
+      "uz": "Professional tarjimon xizmati — sayohat va biznes uchulashuv uchun.",
+      "ru": "Профессиональные услуги переводчика — для поездок и деловых встреч.",
+      "en": "Professional translator services — for travel and business meetings."
+    },
+    "icon": "FaLanguage",
+    "gradient": "from-indigo-500/20 to-blue-500/20"
+  },
+  {
+    "title": { "uz": "Parking 24/7", "ru": "Парковка 24/7", "en": "Parking 24/7" },
+    "description": {
+      "uz": "Xavfsiz va keng avtoturargoh barcha mehmonlar uchun 24/7 bepul mavjud.",
+      "ru": "Безопасная и просторная парковка доступна для всех гостей 24/7 бесплатно.",
+      "en": "Safe and spacious parking available for all guests 24/7 free of charge."
+    },
+    "icon": "FaParking",
+    "gradient": "from-emerald-500/20 to-green-500/20"
+  },
+  {
+    "title": { "uz": "Transfer", "ru": "Трансфер", "en": "Transfer" },
+    "description": {
+      "uz": "Aeroport va vokzaldan mehmonxonagacha qulay va tezkor transport xizmati.",
+      "ru": "Удобный и быстрый трансфер из аэропорта и вокзала до отеля.",
+      "en": "Convenient and fast transfer from airport and station to the hotel."
+    },
+    "icon": "FaCar",
+    "gradient": "from-violet-500/20 to-purple-500/20"
+  },
+  {
+    "title": { "uz": "Xavfsizlik", "ru": "Охрана", "en": "Security" },
+    "description": {
+      "uz": "24/7 professional xavfsizlik xizmati — mehmonlar va mulk himoyasi.",
+      "ru": "Профессиональная охрана 24/7 — защита гостей и имущества.",
+      "en": "Professional 24/7 security service — guest and property protection."
+    },
+    "icon": "FaShieldAlt",
+    "gradient": "from-red-500/20 to-rose-500/20"
+  },
+  {
+    "title": { "uz": "Kir yuvish xizmati", "ru": "Услуги прачечной", "en": "Laundry service" },
+    "description": {
+      "uz": "Tezkor va sifatli kir yuvish va dazmollash xizmati.",
+      "ru": "Быстрая и качественная стирка и глажка одежды.",
+      "en": "Fast and quality laundry and ironing service."
+    },
+    "icon": "FaTshirt",
+    "gradient": "from-cyan-500/20 to-blue-500/20"
+  },
+  {
+    "title": { "uz": "Bepul Wi-Fi", "ru": "Бесплатный Wi-Fi", "en": "Free Wi-Fi" },
+    "description": {
+      "uz": "Tezkor va barqaror internet aloqasi barcha xonalar va umumiy joylarda.",
+      "ru": "Быстрый и стабильный интернет во всех номерах и общественных зонах.",
+      "en": "Fast and stable internet in all rooms and public areas."
+    },
+    "icon": "FaWifi",
+    "gradient": "from-blue-500/20 to-cyan-500/20"
+  },
+  {
+    "title": { "uz": "Oilaviy xona", "ru": "Семейный номер", "en": "Family Room" },
+    "description": {
+      "uz": "Keng va qulay oilaviy xonalar — butun oila uchun mukammal tanlov.",
+      "ru": "Просторные и комфортные семейные номера — идеальный выбор для всей семьи.",
+      "en": "Spacious and comfortable family rooms — perfect choice for the whole family."
+    },
+    "icon": "FaUsers",
+    "gradient": "from-pink-500/20 to-rose-500/20"
+  },
+  {
+    "title": { "uz": "Nonushta", "ru": "Завтрак", "en": "Breakfast" },
+    "description": {
+      "uz": "Har kuni 08:00 dan 10:00 gacha boy bufet nonushta.",
+      "ru": "Ежедневный богатый шведский стол с 08:00 до 10:00.",
+      "en": "Daily rich buffet breakfast from 08:00 to 10:00."
+    },
+    "icon": "FaUtensils",
+    "gradient": "from-yellow-500/20 to-orange-500/20"
+  },
+  {
+    "title": { "uz": "Terrasa", "ru": "Терраса", "en": "Terrace" },
+    "description": {
+      "uz": "Ochiq terrasa — dam olish va go'zal manzaradan bahramand bo'lish uchun.",
+      "ru": "Открытая терраса — для отдыха и наслаждения прекрасными видами.",
+      "en": "Open terrace — for relaxation and enjoying beautiful views."
+    },
+    "icon": "FaBuilding",
+    "gradient": "from-teal-500/20 to-green-500/20"
+  },
+  {
+    "title": { "uz": "Fitnes markaz", "ru": "Фитнес-центр", "en": "Fitness center" },
+    "description": {
+      "uz": "Zamonaviy jihozlar bilan to'liq jihozlangan sport zali.",
+      "ru": "Полностью оборудованный современный тренажерный зал.",
+      "en": "Fully equipped modern gym with state-of-the-art equipment."
+    },
+    "icon": "FaDumbbell",
+    "gradient": "from-red-500/20 to-orange-500/20"
+  }
+]
